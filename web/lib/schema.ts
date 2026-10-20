@@ -7,12 +7,8 @@ import { SITE, DOCTOR, CONTACT, PHOTOS } from "@/lib/site";
 import type { Post, FaqItem } from "@/lib/content";
 
 /**
- * Local-pack targeting: `Physician` is a LocalBusiness subtype, so areaServed,
- * opening hours and availableService are what Google reads for "Bakıda
- * kardioloq" style queries. alternateName carries the ASCII-folded name plus
- * the bare Azerbaijani forms of the head keywords (PROJECT-PLAN §5) — Google
- * treats them as other names the entity is known by, which is exactly how
- * `kenan ehmedov kardioloq` is typed in practice.
+ * Describe the physician with supported facts. Search terms are not entity
+ * aliases, and structured data does not guarantee local rankings.
  */
 const SERVED_CONDITIONS = [
   "Arterial hipertoniya",
@@ -41,17 +37,9 @@ export function physicianSchema() {
     "@type": "Physician",
     "@id": `${SITE.url}/#physician`,
     name: DOCTOR.name,
-    alternateName: [
-      DOCTOR.nameAscii,
-      "Kənan Əhmədov kardioloq",
-      "Kenan Ehmedov kardioloq",
-      "Bakıda kardioloq",
-      "Bakida kardioloq",
-      "Ürək həkimi",
-      "Urek hekimi",
-    ],
-    jobTitle: DOCTOR.title,
-    medicalSpecialty: "Cardiovascular",
+    alternateName: [DOCTOR.nameAscii],
+    occupationalCategory: DOCTOR.title,
+    medicalSpecialty: "https://schema.org/Cardiovascular",
     url: SITE.url,
     // A real photo of the physician is an E-E-A-T signal on a medical YMYL
     // site, and Google can surface it in the knowledge panel.
@@ -77,23 +65,10 @@ export function physicianSchema() {
       "@type": "MedicalProcedure",
       name,
     })),
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday"],
-        opens: "10:00",
-        closes: "14:00",
-      },
-    ],
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Azərbaycan Tibb Universiteti",
+    hospitalAffiliation: {
+      "@type": "Hospital",
+      name: "Mərkəzi Klinika",
+      url: "https://merkeziklinika.az/",
     },
     /**
      * Entity disambiguation, not vanity links. Google currently mixes this
@@ -103,8 +78,27 @@ export function physicianSchema() {
      * TODO: add the TikTok profile and the verified Google Business place URL
      * once the owner sends them — do not guess the handles.
      */
-    sameAs: ["https://www.instagram.com/dr_kenanahmadov_kardioloq/"],
-    description: DOCTOR.bioShort,
+    sameAs: [
+      "https://www.instagram.com/dr_kenanahmadov_kardioloq/",
+      "https://merkeziklinika.az/doctors/dr-kenan-ehmedov-375",
+    ],
+    description: "Dr. Kənan Əhmədov — Bakıda invaziv kardioloq. Azərbaycan Tibb Universitetinin 2003-cü il məzunu, Mərkəzi Klinikada kardioloq.",
+  };
+}
+
+/** Homepage identity, without implying a clinical review or inventing a date. */
+export function homepageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/#webpage`,
+    url: `${SITE.url}/`,
+    name: `Bakıda kardioloq — ${DOCTOR.name} | ürək həkimi`,
+    inLanguage: "az",
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    about: { "@id": `${SITE.url}/#physician` },
+    mainEntity: { "@id": `${SITE.url}/#physician` },
+    relatedLink: ["/haqqimda", "/xidmetler", "/kardioloji-check-up", "/elaqe"].map((path) => `${SITE.url}${path}`),
   };
 }
 

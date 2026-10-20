@@ -7,38 +7,28 @@ import { VideoBackground } from "@/components/video-background";
 import { BookingButton } from "@/components/booking-button";
 import { ConsultationCallout } from "@/components/consultation-callout";
 import { JsonLd } from "@/components/json-ld";
-import { physicianSchema, organizationSchema, websiteSchema, faqSchema } from "@/lib/schema";
+import { physicianSchema, organizationSchema, websiteSchema, homepageSchema, faqSchema } from "@/lib/schema";
 import { content } from "@/lib/content";
 import { DOCTOR, SITE, CONTACT, PHOTOS } from "@/lib/site";
 
+const HOME_TITLE = "Bakıda kardioloq — Dr. Kənan Əhmədov | ürək həkimi";
+const HOME_DESCRIPTION =
+  "Bakıda invaziv kardioloq Dr. Kənan Əhmədov: təhsil və iş təcrübəsi, ürək müayinələri və müalicə. Kabinet qəbulu: +994 10 382 29 99. Onlayn video konsultasiya.";
+
 export const metadata: Metadata = {
-  // Absolute title (no "— kardio.az" template) so the homepage leads with the
-  // head keyword for the local pack — "Bakıda kardioloq" — then the entity
-  // name, then the synonym people actually type ("ürək həkimi").
-  title: { absolute: "Bakıda kardioloq — Dr. Kənan Əhmədov | ürək həkimi" },
-  description:
-    "Bakıda kardioloq Dr. Kənan Əhmədov (Kenan Ehmedov) — 15+ il təcrübəli ürək həkimi. Ürək-damar xəstəliklərinin diaqnostikası, müalicəsi, kardioloji check-up və onlayn video konsultasiya. Randevu: +994 10 382 29 99.",
-  // Not a ranking factor for Google, but Yandex still reads it and Yandex is a
-  // meaningful share of AZ search. Both spellings, per PROJECT-PLAN §5.
-  keywords: [
-    "kardioloq",
-    "Bakıda kardioloq",
-    "Bakida kardioloq",
-    "yaxşı kardioloq",
-    "yaxsi kardioloq",
-    "ən yaxşı kardioloq",
-    "en yaxsi kardioloq",
-    "ürək həkimi",
-    "urek hekimi",
-    "Bakıda ürək həkimi",
-    "Bakida urek hekimi",
-    "kardioloq həkim",
-    "onlayn kardioloq",
-    "kardioloji check-up",
-    "Kənan Əhmədov kardioloq",
-    "Kenan Ehmedov kardioloq",
-  ],
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "az_AZ",
+    siteName: SITE.name,
+    url: SITE.url,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [{ url: PHOTOS.hero.src, width: 1800, height: 2700, alt: `${DOCTOR.name} — ${DOCTOR.title}` }],
+  },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION, images: [PHOTOS.hero.src] },
 };
 
 const SERVICES = [
@@ -58,7 +48,7 @@ const SERVICES = [
     title: "İnvaziv kardiologiya",
     desc: "Açıq əməliyyatsız, müasir invaziv müayinə və müalicə metodları.",
     items: ["TAVİ — aorta qapağı", "EVAR və TEVAR", "Ritm cihazı implantasiyası", "Stasionar təqib"],
-    href: "/xidmetler#mualice",
+    href: "/xidmetler#invaziv",
   },
   {
     title: "Onlayn konsultasiya",
@@ -69,12 +59,12 @@ const SERVICES = [
 ];
 
 const STATS = [
-  { value: "15+", label: "il təcrübə" },
-  { value: "2003", label: "AMU məzunu" },
-  { value: "4", label: "ölkədə ixtisas" },
+  { value: "2003", label: "ATU məzunu" },
+  { value: "2004", label: "təcili yardımda işə başlayıb" },
+  { value: "Vyana", label: "kardiologiya üzrə təlim" },
 ];
 
-const CREDENTIALS = ["İnvaziv Kardioloq", "Almaniyada iş təcrübəsi", "Vyana · Frankfurt təlimləri", "Kardiovaskulyar mütəxəssis"];
+const CREDENTIALS = ["İnvaziv kardioloq", "Mərkəzi Klinika, Bakı", "ATU · 2003", "Vyanada ixtisasartırma"];
 
 const CONDITIONS = [
   "Arterial hipertoniya",
@@ -92,7 +82,7 @@ const STEPS = [
 ];
 
 const EXAMINATIONS = [
-  { title: "Poliklinik Check UP", desc: "Şikayəti olmayan sağlam insanların ümumi sağlamlığının vaxtaşırı yoxlanması." },
+  { title: "Kardioloji check-up", desc: "Şikayətlərə və fərdi risklərə uyğun ürək-damar sağlamlığının qiymətləndirilməsi." },
   { title: "EKG", desc: "Elektrokardioqramma — ürəyin bioelektrik aktivliyinin müayinə üsulu." },
   { title: "EXOKG", desc: "Exo-kardioqrafiya — ürəyin ultrasəs diaqnostikası metodu." },
   { title: "Holter 24 saatlıq EKG", desc: "24 saat və daha uzun müddət ürək ritminin portativ qeydiyyatı." },
@@ -110,18 +100,18 @@ const PROCEDURES = [
   { title: "Ürək süni ritm cihazı implantasiyası", desc: "Bradikardiya hallarında ürəyin düzgün işini təmin edən prosedur." },
 ];
 
-/**
- * Homepage FAQ — the questions are written as they are actually typed into
- * Google ("Bakıda yaxşı kardioloq", "ürək həkimi hansı hallara baxır"), so the
- * block earns the FAQPage rich result and covers the long tail the head
- * keywords sit on. Answers stay honest: no invented prices, no "ən yaxşı"
- * self-award — the ranking claim is answered with criteria, not a boast.
- */
+// Visible questions and JSON-LD share one source. Selection questions explain
+// criteria; they do not imply a ranking or a guaranteed search enhancement.
 const FAQ = [
   {
     question: "Bakıda yaxşı kardioloq necə seçilir?",
     answer:
-      "Yaxşı kardioloqu seçərkən üç şeyə baxın: ixtisas və təcrübə (neçə ildir kardiologiya ilə məşğuldur, invaziv prosedurlar aparırmı), müayinə imkanları (EKQ, exokardioqrafiya, Holter, stress test bir yerdə aparılırmı) və izahın aydınlığı — həkim nəticələri və müalicə planını sizə başa salmalıdır. Dr. Kənan Əhmədov 15 ildən artıqdır invaziv kardioloq kimi çalışır, 2003-cü ildə Azərbaycan Tibb Universitetini bitirib, Avstriya, Almaniya və Türkiyədə ixtisas kursları keçib.",
+      "İxtisasın şikayətinizə uyğunluğuna, təhsil və iş tarixçəsinə, müayinə imkanlarına və həkimin nəticələri necə izah etdiyinə baxın. İnvaziv prosedur hər pasiyentə lazım deyil. Dr. Kənan Əhmədovun təhsil və iş təcrübəsi ilə bu saytda, həmçinin Mərkəzi Klinikanın rəsmi profilində tanış ola bilərsiniz.",
+  },
+  {
+    question: "Azərbaycanda ən yaxşı ürək həkimini necə seçmək olar?",
+    answer:
+      "Hamı üçün eyni bir “ən yaxşı” ürək həkimi yoxdur. Seçim şikayətə, həkimin uyğun sahədə təcrübəsinə, tələb olunan müayinələrə və qəbul imkanına bağlıdır. Təhsil və iş tarixçəsini rəsmi mənbə ilə yoxlayın, qəbulun yerini və qiymətini əvvəlcədən dəqiqləşdirin. Dr. Kənan Əhmədov Bakıda qəbul edir; Azərbaycanın digər şəhər və rayonlarından müraciət edənlər üçün onlayn video konsultasiya seçimi də var.",
   },
   {
     question: "Ürək həkimi (kardioloq) hansı hallara baxır?",
@@ -131,12 +121,12 @@ const FAQ = [
   {
     question: "Nə vaxt kardioloqa müraciət etmək lazımdır?",
     answer:
-      "Şikayət yarananda gözləməyin: döş ağrısı, təngnəfəslik, çarpıntı və ya bayılma dərhal müraciət tələb edir. Şikayət olmasa belə, 40 yaşdan sonra, ailəsində erkən ürək xəstəliyi olanlar, hipertoniya, diabet, yüksək xolesterol, artıq çəki və siqaret kimi risk faktorları olanlar ildə bir dəfə kardioloji check-up keçirməlidir. Kəskin döş ağrısında isə əvvəlcə 103-ə zəng edin.",
+      "Yüksək təzyiq, təkrarlanan ürəkdöyünmə və ya əvvəl aşkarlanmış ürək-damar xəstəliyi ilə bağlı kardioloqla görüş planlaşdırın. Şikayətiniz yoxdursa, müayinə ehtiyacını və təkrar baxış vaxtını fərdi risklərinizə görə həkimlə müəyyənləşdirin; hər kəs üçün eyni illik müayinə paketi tələb olunmur. Kəskin döş ağrısı, güclü təngnəfəslik və ya huşitirmə zamanı randevu gözləmədən 103-ə zəng edin.",
   },
   {
     question: "Bakıda kardioloq qəbuluna necə yazılmaq olar?",
     answer:
-      "Randevunu saytdan onlayn seçmək olar: uyğun vaxtı seçirsiniz, e-poçtunuzu təsdiqləyirsiniz və təyin olunmuş saatda qəbula gəlirsiniz. Telefonla yazılmaq üçün +994 10 382 29 99 nömrəsinə zəng edə bilərsiniz.",
+      "Bakıda kabinet qəbulunun vaxtını, qiymətini və müayinə imkanlarını +994 10 382 29 99 nömrəsi ilə dəqiqləşdirin. Qəbul ünvanı: Parlament prospekti 76, Bakı. Saytdakı vaxt seçimi onlayn video konsultasiya üçündür: uyğun vaxtı seçib e-poçtla təsdiqləyirsiniz.",
   },
   {
     question: "Onlayn kardioloq konsultasiyası mümkündürmü?",
@@ -185,7 +175,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={[physicianSchema(), organizationSchema(), websiteSchema(), faqSchema(FAQ)]} />
+      <JsonLd data={[physicianSchema(), organizationSchema(), websiteSchema(), homepageSchema(), faqSchema(FAQ)]} />
 
       {/* ---------------- Hero ---------------- */}
       <section className="relative flex min-h-[calc(100svh-73px)] flex-col overflow-hidden">
@@ -193,32 +183,31 @@ export default async function HomePage() {
         <div className="ecg-grid pointer-events-none absolute inset-0" aria-hidden />
         <div className="relative mx-auto grid w-full max-w-6xl flex-1 content-center gap-10 px-5 pt-4 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="flex flex-col justify-center">
-            {/* The eyebrow lives inside the h1 so the head keyword ("Bakıda
-                kardioloq") is part of the heading Google reads, while the
-                rendered design is unchanged. */}
             <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
               <span className="eyebrow eyebrow-tick block font-normal tracking-[0.13em]">
                 Bakıda kardioloq · ürək həkimi
               </span>
               <span className="mt-4 block">
-                Sizin ürək
+                Dr. Kənan
                 <br />
-                həkiminiz
+                Əhmədov
               </span>
             </h1>
             <PulseMark loop className="mt-5 h-6 w-64 text-pulse" strokeWidth={2.5} />
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
-              {DOCTOR.name} — Bakıda invaziv kardioloq. Ürək-damar xəstəliklərinin
-              diaqnostikası, müalicəsi və onlayn video konsultasiya. Ürəyinizin
-              sağlamlığı etibarlı əllərdə.
+              Mərkəzi Klinikada ürək-damar xəstəliklərinin diaqnostikası və
+              müalicəsi. Kabinet qəbulu Bakıda, video konsultasiya isə
+              Azərbaycanın digər şəhər və rayonlarından da mümkündür.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <BookingButton className="rounded-xl bg-teal px-6 py-3 font-medium text-porcelain shadow-soft transition-all hover:bg-teal-deep hover:shadow-soft-lg" />
-              <Link href="/xidmetler" className="rounded-xl border border-mist bg-porcelain/70 px-6 py-3 font-medium text-ink transition-colors hover:border-teal hover:text-teal">
-                Xidmətlər
-              </Link>
-              <span className="text-sm text-ink-soft">onlayn video zəng ilə</span>
+              <a href={CONTACT.phoneHref} className="rounded-xl bg-teal px-6 py-3 font-medium text-porcelain shadow-soft transition-all hover:bg-teal-deep hover:shadow-soft-lg">
+                Kabinet qəbuluna yazıl
+              </a>
+              <BookingButton label="Video konsultasiya" className="rounded-xl border border-mist bg-porcelain/70 px-6 py-3 font-medium text-ink transition-colors hover:border-teal hover:text-teal" />
             </div>
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              {CONTACT.address} · <a href={CONTACT.phoneHref} className="text-teal hover:text-teal-deep">{CONTACT.phone}</a>
+            </p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {CREDENTIALS.map((c) => (
                 <li key={c} className="rounded-full border border-mist bg-porcelain/70 px-3 py-1 text-xs text-ink-soft shadow-soft">
@@ -294,7 +283,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- SEO copy: "Bakıda kardioloq" ---------------- */}
+      {/* ---------------- Physician and appointment details ---------------- */}
       <section className="mx-auto max-w-6xl px-5 pt-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start">
           <div>
@@ -304,18 +293,19 @@ export default async function HomePage() {
             </h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-soft">
               <p>
-                Bakıda kardioloq seçmək asan deyil — axtarış nəticələrində onlarla ad
-                çıxır, amma ürək məsələsində vacib olan üç şeydir: təcrübə, düzgün
-                müayinə və nəticələrin sizə aydın izah edilməsi. {DOCTOR.name} 15
-                ildən artıqdır ürək-damar xəstəlikləri üzrə çalışır və invaziv
-                kardioloq kimi həm diaqnostika, həm də müalicə mərhələsini özü aparır.
+                {DOCTOR.name} Azərbaycan Tibb Universitetini 2003-cü ildə bitirib,
+                2003–2004-cü illərdə Elmi-Tədqiqat Kardiologiya İnstitutunda
+                internatura keçib. İntensiv terapiya və kardiologiya üzrə iş
+                təcrübəsinə malikdir, Mərkəzi Klinikada kardioloq kimi çalışır.
+                <Link href="/haqqimda" className="ml-1 text-teal hover:text-teal-deep">Təhsil və iş tarixçəsi ilə tanış olun.</Link>
               </p>
               <p>
                 Qəbulda şikayətləriniz və risk faktorlarınız dəyərləndirilir, zərurət
                 olduqda EKQ, exokardioqrafiya, Holter monitorinqi və ya tredmil stress
-                test təyin olunur. Nəticələr bir yerdə şərh edilir və sizə anlaşılan
-                dildə fərdi müalicə planı verilir — nə üçün hansı dərmanı qəbul
-                etdiyinizi bilərək gedirsiniz.
+                test təyin olunur. Nəticələr bir yerdə şərh edilir və sizinlə anlaşılan
+                dildə fərdi müalicə planı müzakirə olunur.
+                <Link href="/xidmetler#diaqnostika" className="ml-1 text-teal hover:text-teal-deep">Diaqnostika imkanları</Link>
+                {" "}və <Link href="/kardioloji-check-up" className="text-teal hover:text-teal-deep">kardioloji check-up</Link> haqqında ətraflı oxuyun.
               </p>
               <p>
                 Bakıdan kənarda yaşayırsınızsa və ya təkrar baxışa ehtiyacınız varsa,
@@ -348,12 +338,12 @@ export default async function HomePage() {
                 <dd className="mt-1 text-ink">Kardiologiya, ürək-damar xəstəlikləri</dd>
               </div>
               <div>
-                <dt className="eyebrow text-ink-soft">Yer</dt>
-                <dd className="mt-1 text-ink">{CONTACT.address} · onlayn video konsultasiya</dd>
+                <dt className="eyebrow text-ink-soft">Kabinet qəbulu</dt>
+                <dd className="mt-1 text-ink">Mərkəzi Klinika · {CONTACT.address}</dd>
               </div>
               <div>
-                <dt className="eyebrow text-ink-soft">İş saatları</dt>
-                <dd className="mt-1 text-ink">B.e — Cümə 09:00—18:00 · Şənbə 10:00—14:00</dd>
+                <dt className="eyebrow text-ink-soft">Qəbul vaxtı və qiyməti</dt>
+                <dd className="mt-1 text-ink">Kabinet qəbulunu telefonla əvvəlcədən dəqiqləşdirin.</dd>
               </div>
               <div>
                 <dt className="eyebrow text-ink-soft">Randevu</dt>
@@ -361,13 +351,14 @@ export default async function HomePage() {
                   <a href={CONTACT.phoneHref} className="text-teal hover:text-teal-deep">
                     {CONTACT.phone}
                   </a>{" "}
-                  və ya{" "}
+                  · {" "}
                   <Link href={SITE.bookingUrl} className="text-teal hover:text-teal-deep">
-                    onlayn
+                    video konsultasiya üçün vaxt seçin
                   </Link>
                 </dd>
               </div>
             </dl>
+            <Link href="/elaqe" className="mt-5 inline-block text-sm text-teal hover:text-teal-deep">Ünvan və əlaqə məlumatları →</Link>
             <p className="mt-6 border-t border-mist pt-5 text-xs leading-relaxed text-ink-soft">
               Təcili hallarda — kəskin döş ağrısı, güclü təngnəfəslik, huşitirmə —
               gözləmədən <strong className="text-ink">103</strong> nömrəsinə zəng edin.
@@ -383,7 +374,7 @@ export default async function HomePage() {
 
       {/* ---------------- Müayinələr ---------------- */}
       <section className="mx-auto max-w-6xl px-5 pt-24">
-        <SectionHead eyebrow="Müayinələr" title="Diaqnostika və müayinələr" />
+        <SectionHead eyebrow="Müayinələr" title="Diaqnostika və müayinələr" cta={{ label: "Müayinə imkanları", href: "/xidmetler#diaqnostika" }} />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXAMINATIONS.map((e) => (
             <div key={e.title} className="card flex flex-col gap-2.5 p-6">
@@ -400,7 +391,7 @@ export default async function HomePage() {
 
       {/* ---------------- Prosedurlar ---------------- */}
       <section className="mx-auto max-w-6xl px-5 pt-24">
-        <SectionHead eyebrow="Prosedurlar" title="Bizim əsas prosedurlarımız" />
+        <SectionHead eyebrow="Prosedurlar" title="Bizim əsas prosedurlarımız" cta={{ label: "İnvaziv kardiologiya", href: "/xidmetler#invaziv" }} />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROCEDURES.map((p) => (
             <div key={p.title} className="card flex flex-col gap-3 p-7">
@@ -482,7 +473,14 @@ export default async function HomePage() {
             <p className="eyebrow eyebrow-tick">Haqqımda</p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">{DOCTOR.name}</h2>
             <p className="mt-2 text-sm text-teal">{DOCTOR.credentials}</p>
-            <p className="mt-5 text-lg leading-relaxed text-ink-soft">{DOCTOR.bioShort}</p>
+            <p className="mt-5 text-lg leading-relaxed text-ink-soft">
+              Azərbaycan Tibb Universitetinin 2003-cü il məzunu. Elmi-Tədqiqat
+              Kardiologiya İnstitutunda internatura, intensiv terapiya və
+              kardiologiya sahəsində iş təcrübəsi, Vyanada ixtisasartırma.
+            </p>
+            <a href="https://merkeziklinika.az/doctors/dr-kenan-ehmedov-375" className="mt-4 block text-sm text-teal hover:text-teal-deep">
+              Mərkəzi Klinikanın rəsmi həkim profili →
+            </a>
             <Link href="/haqqimda" className="mt-6 inline-block text-sm font-medium text-teal hover:text-teal-deep">
               Ətraflı tanış ol →
             </Link>
@@ -501,6 +499,11 @@ export default async function HomePage() {
             </div>
           ))}
         </dl>
+        <p className="mt-6 text-sm leading-relaxed text-ink-soft">
+          Məlumat ümumi tanışlıq üçündür; fərdi müayinəni əvəz etmir.
+          Müayinə ehtiyacı barədə <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cardiovascular-disease-risk-screening-with-electrocardiography" className="text-teal hover:text-teal-deep">USPSTF tövsiyəsi</a>
+          {" "}və təcili əlamətlər barədə <a href="https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack" className="text-teal hover:text-teal-deep">American Heart Association məlumatı</a>.
+        </p>
       </section>
 
       {/* ---------------- CTA ---------------- */}
@@ -513,10 +516,10 @@ export default async function HomePage() {
               Ürəyiniz üçün ilk addımı bu gün atın
             </h2>
             <p className="mx-auto mt-4 max-w-md text-porcelain/70">
-              Onlayn və ya kabinetdə konsultasiya üçün uyğun vaxtı seçin.
+              Kabinet qəbulu üçün zəng edin, video konsultasiya üçün uyğun vaxtı seçin.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <BookingButton className="rounded-xl bg-pulse px-6 py-3 font-medium text-white transition-opacity hover:opacity-90" />
+              <BookingButton label="Video konsultasiya" className="rounded-xl bg-pulse px-6 py-3 font-medium text-white transition-opacity hover:opacity-90" />
               <a href={CONTACT.phoneHref} className="rounded-xl border border-porcelain/25 px-6 py-3 font-medium text-porcelain transition-colors hover:bg-porcelain/10">
                 Zəng et
               </a>

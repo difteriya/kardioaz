@@ -1,0 +1,186 @@
+{
+  "analyzed_at": "2026-10-20",
+  "source": "Google Search Console API; type=web; dataState=final",
+  "property": "sc-domain:kardio.az",
+  "periods": {
+    "current": {
+      "startDate": "2026-09-20",
+      "endDate": "2026-10-17",
+      "property": {
+        "clicks": 294,
+        "impressions": 16132,
+        "ctr": 0.01822464666501364,
+        "position": 6.383461443094471
+      },
+      "homepage": {
+        "keys": [
+          "https://kardio.az/"
+        ],
+        "clicks": 17,
+        "impressions": 818,
+        "ctr": 0.02078239608801956,
+        "position": 6.1222493887530565
+      },
+      "queryRows": 330,
+      "queryPageRows": 497
+    },
+    "previous": {
+      "startDate": "2026-08-23",
+      "endDate": "2026-09-19",
+      "property": {
+        "clicks": 290,
+        "impressions": 19634,
+        "ctr": 0.014770296424569625,
+        "position": 7.52022002648467
+      },
+      "homepage": {
+        "keys": [
+          "https://kardio.az/"
+        ],
+        "clicks": 10,
+        "impressions": 683,
+        "ctr": 0.014641288433382138,
+        "position": 6.828696925329429
+      },
+      "queryRows": 417,
+      "queryPageRows": 582
+    },
+    "extended": {
+      "startDate": "2026-07-20",
+      "endDate": "2026-10-17",
+      "property": {
+        "clicks": 862,
+        "impressions": 52437,
+        "ctr": 0.016438774148025248,
+        "position": 7.0813547685794385
+      },
+      "homepage": {
+        "keys": [
+          "https://kardio.az/"
+        ],
+        "clicks": 34,
+        "impressions": 2078,
+        "ctr": 0.016361886429258902,
+        "position": 6.632338787295477
+      },
+      "queryRows": 705,
+      "queryPageRows": 1105
+    }
+  },
+  "inspection": {
+    "homepage": {
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "robotsTxtState": "ALLOWED",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-10-19T12:28:11Z",
+      "pageFetchState": "SUCCESSFUL",
+      "googleCanonical": "https://kardio.az/",
+      "userCanonical": "https://kardio.az/",
+      "referringUrls": [
+        "https://www.xudiyev.com/blog/ai-in-ux-ui-design/",
+        "https://kardio.az/author/kardio/",
+        "https://kardio.az/faydali-meslehetler/"
+      ],
+      "crawledAs": "MOBILE"
+    },
+    "haqqimda": {
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "robotsTxtState": "ALLOWED",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-10-14T21:46:04Z",
+      "pageFetchState": "SUCCESSFUL",
+      "googleCanonical": "https://kardio.az/haqqimda",
+      "userCanonical": "https://kardio.az/haqqimda",
+      "referringUrls": [
+        "https://kardio.az/?utm_source=chatgpt.com",
+        "https://kardio.az/"
+      ],
+      "crawledAs": "MOBILE"
+    },
+    "xidmetler": {
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "robotsTxtState": "ALLOWED",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-10-14T10:05:04Z",
+      "pageFetchState": "SUCCESSFUL",
+      "googleCanonical": "https://kardio.az/xidmetler",
+      "userCanonical": "https://kardio.az/xidmetler",
+      "referringUrls": [
+        "https://kardio.az/"
+      ],
+      "crawledAs": "MOBILE"
+    },
+    "kardioloji-check-up": {
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "robotsTxtState": "ALLOWED",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-10-13T04:56:30Z",
+      "pageFetchState": "SUCCESSFUL",
+      "googleCanonical": "https://kardio.az/kardioloji-check-up",
+      "userCanonical": "https://kardio.az/kardioloji-check-up",
+      "referringUrls": [
+        "https://kardio.az/",
+        "https://kardio.az/xidmetler"
+      ],
+      "crawledAs": "MOBILE"
+    }
+  },
+  "limitations": [
+    "Returned queries omit anonymized data; absence is not zero demand.",
+    "Page/device/country dimensional reports differ; do not reconcile or mix their totals.",
+    "No volume, paid difficulty, geo-grid or GA4 conversion data."
+  ],
+  "azProperty": {
+    "keys": [
+      "aze"
+    ],
+    "clicks": 282,
+    "impressions": 13365,
+    "ctr": 0.021099887766554432,
+    "position": 5.8312757201646095
+  },
+  "azHomepage": {
+    "clicks": 0,
+    "impressions": 236,
+    "ctr": 0,
+    "position": 8.02542372881356
+  },
+  "homepageDevice": [
+    {
+      "keys": [
+        "DESKTOP"
+      ],
+      "clicks": 0,
+      "impressions": 58,
+      "ctr": 0,
+      "position": 9.706896551724139
+    },
+    {
+      "keys": [
+        "MOBILE"
+      ],
+      "clicks": 0,
+      "impressions": 202,
+      "ctr": 0,
+      "position": 6.816831683168317
+    }
+  ],
+  "aggregationProbe": {
+    "rows": [
+      {
+        "keys": [
+          "https://kardio.az/"
+        ],
+        "clicks": 17,
+        "impressions": 818,
+        "ctr": 0.02078239608801956,
+        "position": 6.1222493887530565
+      }
+    ],
+    "responseAggregationType": "byPage"
+  }
+}

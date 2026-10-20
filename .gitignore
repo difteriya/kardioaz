@@ -36,3 +36,6 @@ content-drafts/gbp-photos.zip
 *-gsc.json
 service-account*.json
 tools/gsc-mcp/node_modules/
+
+# Local SEO evidence and shared skill cache
+.seo-cache/
