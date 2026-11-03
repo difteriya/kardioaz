@@ -6,6 +6,12 @@
 
 Sayt Azərbaycan dilində olduğu üçün bütün pasiyentə yönəlik sənədlər **Azərbaycan dilindədir**.
 
+## Faktiki status — 2026-10-20
+
+Altı hüquqi səhifə canlı saytda artıq açıqdır və qaralama bildirişi göstərir. Bu, hüquqi təsdiq demək deyil. Sayt tam Markdown mətnlərini oxumur: göstərilən qısa versiyalar `web/lib/legal.ts` daxilindədir; form mətnləri də ayrıca saxlanılır. MD düzəlişi canlı səhifəni avtomatik dəyişmir.
+
+Kod baxışı: tamamlanmış randevu üçün bir saatlıq purge həddi var; scheduler yalnız prosesdaxili node-cron-dur. Cancelled/no-show silinməsi, ayrıca razılıq vaxtı və tam iştirakçı yoxlanması çatışmır. Faktiki Supabase regionu və üçüncü tərəf provayder parametrləri yoxlanmayıb. Bunlar [PROJECT-STATUS.md](../PROJECT-STATUS.md) P0 siyahısındadır.
+
 ## Sənədlərin siyahısı
 
 | Fayl | Nə üçün | Harada göstərilir |
@@ -29,8 +35,8 @@ Aşağıdakılar `[DOLDURULMALI: ...]` şəklində qeyd olunub — dərcdən əv
 
 ## Əsas uyğunluq prinsipləri (bu sənədlərin dayandığı təməl)
 
-- **Data minimizasiyası:** tibbi məlumat saxlanmır; konsultasiya sessiya əsaslıdır; randevunun
-  təfərrüatları konsultasiyadan sonra avtomatik silinir (PROJECT-PLAN §14.3).
+- **Data minimizasiyası:** tibbi məlumat saxlanmır; konsultasiya sessiya əsaslıdır; tamamlanmış randevunun
+  təfərrüatları bir saat sonra cleanup işləyərsə silinir; digər statuslar üçün qayda tamamlanmalıdır (PROJECT-PLAN §14.3).
 - **⚠️ Foto materialı — pasiyent şəkilləri (2026-07-17):** sahibkarın verdiyi Google Drive
   qovluqlarında (80 şəkil) **tanınan real pasiyentlərin** fotoları var — qəbul zamanı üzü
   görünən pasiyentlər (qovluq B) və prosedur masasında olan pasiyent (qovluq D).
@@ -47,4 +53,4 @@ Aşağıdakılar `[DOLDURULMALI: ...]` şəklində qeyd olunub — dərcdən əv
 - **Açıq razılıq:** sağlamlıq datası xüsusi kateqoriyadır → açıq razılıq + hüquqi əsas
   ("Şəxsi məlumatlar haqqında" Qanun).
 - **Video yazılmır** (recording yoxdur).
-- **Supabase EU regionu** + ciddi RLS.
+- **Supabase EU regionu** nəzərdə tutulub; faktiki region və istehsal icazələri yoxlanmalıdır. SQL-də RLS olması server route-larının avtorizasiyasını əvəz etmir.

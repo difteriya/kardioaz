@@ -1,0 +1,928 @@
+[
+  {
+    "id": 6842,
+    "slug": "urek-ucun-qan-analizleri",
+    "after": {
+      "_yoast_wpseo_title": "Ürək üçün qan analizləri: hansılar lazımdır?",
+      "_yoast_wpseo_metadesc": "Ürək üçün qan analizləri: lipid paneli, troponin, ProBNP və laxtalanma göstəricilərinin hansı məqsədlə istifadə edildiyini öyrənin.",
+      "_yoast_wpseo_focuskw": "ürək üçün qan analizləri"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Antikoaqulyantların hamısı üçün koaquloqramma tələbi ümumiləşdirilib; DOAC və varfarin monitorinqi ayrılmalıdır. İllik analiz və aclıq tələbləri üçün mənbə və fərdi göstəriş lazımdır.",
+    "relatedPostIds": [
+      6795,
+      6789
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "urek ucun qan analizleri",
+    "medicalSourceIds": [
+      "S7"
+    ]
+  },
+  {
+    "id": 6844,
+    "slug": "urek-ucun-idman",
+    "after": {
+      "_yoast_wpseo_title": "Ürək üçün idman: hansı növ və nə qədər?",
+      "_yoast_wpseo_metadesc": "Ürək üçün idman: aerob və anaerob məşqlər, məşqin müddəti, intensivliyi və nəbzə nəzarət barədə kardioloqun izahı.",
+      "_yoast_wpseo_focuskw": "ürək üçün idman"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "220−yaş təhlükəsiz maksimum kimi təqdim edilir; bu, orta statistik təxmini göstəricidir. Yüksək nəbz zamanı məşqi dayandırmamaq məsləhətində təhlükə əlamətləri ayrılmalıdır.",
+    "relatedPostIds": [
+      6846,
+      6803
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "urek ucun idman",
+    "medicalSourceIds": [
+      "S2"
+    ]
+  },
+  {
+    "id": 6846,
+    "slug": "ureyi-guclendiren-qidalar",
+    "after": {
+      "_yoast_wpseo_title": "Ürəyi gücləndirən qidalar — kardioloq siyahısı",
+      "_yoast_wpseo_metadesc": "Ürək sağlamlığı üçün qidalanma: balıq, tərəvəz, qoz-fındıq və giləmeyvələr, həmçinin duz və şəkərin azaldılması barədə məlumat.",
+      "_yoast_wpseo_focuskw": "ürəyi gücləndirən qidalar"
+    },
+    "qualityPriority": "P2",
+    "qualityNotes": "Omeqa-3 və xolesterin, kalium və təzyiqə təsir rəqəmləri üçün mənbə və kontekst verilməlidir. Qoz-fındıq üçün quru meyvə termini dəqiqləşdirilməlidir.",
+    "relatedPostIds": [
+      6795,
+      6688
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "ureyi guclendiren qidalar",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6805,
+    "slug": "ateroskleroz",
+    "after": {
+      "_yoast_wpseo_title": "Ateroskleroz: səbəbləri, əlamətləri və müalicəsi",
+      "_yoast_wpseo_metadesc": "Ateroskleroz (damar sərtləşməsi) nədir, səbəbləri, təhlükələri (infarkt, insult) və qarşısının alınması — kardioloq izahı.",
+      "_yoast_wpseo_focuskw": "ateroskleroz"
+    },
+    "qualityPriority": "P2",
+    "qualityNotes": "İstinadlar və diaqnostika bölməsi çatışmır; dərman seçiminin fərdi riskdən asılılığı aydınlaşdırılmalıdır.",
+    "relatedPostIds": [
+      6795,
+      463
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "ateroskleroz",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6803,
+    "slug": "aritmiya",
+    "after": {
+      "_yoast_wpseo_title": "Aritmiya: növləri, əlamətləri və müalicəsi",
+      "_yoast_wpseo_metadesc": "Aritmiya (ürək ritmi pozğunluğu) nədir — taxikardiya, bradikardiya, atrial fibrilyasiya; əlamətləri, diaqnostikası və müalicəsi. Kardioloq izah edir.",
+      "_yoast_wpseo_focuskw": "aritmiya"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "EKQ-nin bütün ritm dəyişikliklərini aşkar etdiyi mənası düzəldilməli, Holterin rolu izah edilməlidir. Təcili qiymətləndirmə tələb edən əlamətlər ayrılmalıdır.",
+    "relatedPostIds": [
+      6807,
+      6625
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "aritmiya",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6807,
+    "slug": "ekg-elektrokardioqrafiya",
+    "after": {
+      "_yoast_wpseo_title": "EKG nədir, nə göstərir və kimə lazımdır?",
+      "_yoast_wpseo_metadesc": "EKG (elektrokardioqrafiya) necə aparılır, ürəyin elektrik fəaliyyəti barədə nə göstərir və hansı hallarda istifadə olunur?",
+      "_yoast_wpseo_focuskw": "elektrokardioqrafiya"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Hamiləlik, yaş və əməliyyata görə hamıya mütləq EKQ iddiası fərdi göstərişlərlə əvəz edilməlidir. EKQ-nin aşkarlama imkanları həddən artıq ümumiləşdirilib.",
+    "relatedPostIds": [
+      6803,
+      6793
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "elektrokardioqrafiya",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6810,
+    "slug": "qan-tezyiqi-normasi",
+    "after": {
+      "_yoast_wpseo_title": "Qan təzyiqi norması: göstəricilər cədvəli",
+      "_yoast_wpseo_metadesc": "Normal qan təzyiqi neçə olmalıdır? Norma cədvəli, düzgün ölçmə qaydaları və yüksək/aşağı təzyiq — kardioloq izahı.",
+      "_yoast_wpseo_focuskw": "qan təzyiqi norması"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "130/80 təsnifatı digər yazıların 135/85, 135/90 və 140/90 hədləri ilə kontekstsiz ziddiyyət yaradır. Təlimatın ili, klinik və ev ölçmələri ayrılmalıdır.",
+    "relatedPostIds": [
+      6182,
+      6380
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "qan tezyiqi normasi",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6797,
+    "slug": "urek-sine-agrisi",
+    "after": {
+      "_yoast_wpseo_title": "Sinə (ürək) ağrısı: səbəbləri və təhlükə əlamətləri",
+      "_yoast_wpseo_metadesc": "Sinə və ürək ağrısının səbəbləri, ürək mənşəli ağrının əlamətləri və nə zaman təcili yardıma müraciət etmək lazımdır — kardioloq izahı.",
+      "_yoast_wpseo_focuskw": "sinə ağrısı"
+    },
+    "qualityPriority": "P0",
+    "qualityNotes": "20 dəqiqə davam edən ağrı meyarı gözləmək göstərişi kimi başa düşülə bilər. Təcili əlamətlərdə gözləməmək izahı üçün həkim redaktəsi lazımdır.",
+    "relatedPostIds": [
+      463,
+      6807
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "sine agrisi",
+    "medicalSourceIds": [
+      "S3"
+    ]
+  },
+  {
+    "id": 6795,
+    "slug": "yuksek-xolesterol",
+    "after": {
+      "_yoast_wpseo_title": "Yüksək xolesterol: səbəbləri, norması və endirmək",
+      "_yoast_wpseo_metadesc": "Yüksək xolesterol nədir, norması, səbəbləri, əlamətləri və onu endirmək yolları — kardioloq Dr. Kənan Əhmədovdan.",
+      "_yoast_wpseo_focuskw": "yüksək xolesterol"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "LDL hədəfləri fərdi ürək-damar riskinə görə ayrılmalıdır. Yüksək HDL-nin həmişə qoruyucu olduğu mənası və norma/hədəf qarışıqlığı yoxlanmalıdır.",
+    "relatedPostIds": [
+      6805,
+      6846
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "yuksek xolesterol",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6793,
+    "slug": "exokardioqrafiya",
+    "after": {
+      "_yoast_wpseo_title": "Exokardioqrafiya: ürəyin ultrasəs müayinəsi",
+      "_yoast_wpseo_metadesc": "Exokardioqrafiya (ürəyin USM-i, EXO) nədir, necə işləyir, nə göstərir və kimə lazımdır — kardioloq Dr. Kənan Əhmədovdan.",
+      "_yoast_wpseo_focuskw": "exokardioqrafiya"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "40–45 yaşdan sonra hamıya rutin EXO-KQ və tam risksizlik iddiaları dəqiqləşdirilməlidir; transtorakal və transezofageal müayinə fərqləndirilməlidir.",
+    "relatedPostIds": [
+      6807,
+      6789
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "exokardioqrafiya",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6789,
+    "slug": "urek-catismazligi",
+    "after": {
+      "_yoast_wpseo_title": "Ürək çatışmazlığı: əlamətləri, mərhələləri və müalicəsi",
+      "_yoast_wpseo_metadesc": "Ürək çatışmazlığının əlamətləri, səbəbləri, EXO-KQ ilə qiymətləndirilməsi, NYHA funksional sinifləri və müalicə yanaşmaları.",
+      "_yoast_wpseo_focuskw": "ürək çatışmazlığı"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "NYHA funksional sinifləri xəstəliyin mərhələləri kimi verilir. ESC 2021 istinadına 2023 yeniləməsi üzrə baxılmalı, diaqnostikanın yalnız EF ilə məhdudlaşmadığı izah edilməlidir.",
+    "relatedPostIds": [
+      6793,
+      6693
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "urek catismazligi",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6768,
+    "slug": "amilaidoz-xestelerinde-yarana-bilecek-popeya-elameti",
+    "after": {
+      "_yoast_wpseo_title": "Amiloidoz və Popeye əlaməti: klinik hallar",
+      "_yoast_wpseo_metadesc": "Ürək amiloidozu ilə əlaqəli Popeye əlaməti barədə Azərbaycan dilində giriş və ingilis dilində iki klinik halın təqdimatı.",
+      "_yoast_wpseo_focuskw": "amiloidoz və Popeye əlaməti"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Azərbaycan dilində girişdən sonra xarici klinik hallar olduğu aydın göstərilməlidir. Tafamidisin gələcəkdə əlçatan olacağı ifadəsi tarixlənməlidir; video keçidinin vaxt parametri keçib. Orijinal müəlliflik və istifadə hüquqları yoxlanmalıdır.",
+    "relatedPostIds": [
+      6674
+    ],
+    "language": "az+en",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "amiloidoz ve Popeye elameti",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6764,
+    "slug": "seliak-xesteliyiqluten-hessasligi-xesteliyi-ile-urek-xestelikleri-arasinda-ne-elaqe",
+    "after": {
+      "_yoast_wpseo_title": "Seliak xəstəliyi və ürək-damar riski: UK Biobank",
+      "_yoast_wpseo_metadesc": "Seliak xəstəliyi ilə ürək-damar riski arasındakı əlaqəyə dair UK Biobank kohort tədqiqatı: Azərbaycan dilində giriş və ingiliscə mətn.",
+      "_yoast_wpseo_focuskw": "seliak xəstəliyi və ürək-damar riski"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Prospektiv müşahidə tədqiqatı girişdə randomizə kimi təqdim olunur; 500000 min yazılışı səhvdir. Qlütensiz pəhrizin ürək riskini azaltdığına səbəb-nəticə çıxarılmamalıdır. Köçürülmüş naviqasiya və istifadə hüquqları yoxlanmalıdır.",
+    "relatedPostIds": [
+      6805,
+      6795
+    ],
+    "language": "az+en",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "seliak xesteliyi ve urek-damar riski",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6746,
+    "slug": "soyuq-icki-seyici-aritmiyaya-sebeb-ola-biler",
+    "after": {
+      "_yoast_wpseo_title": "Soyuq içki səyirici aritmiyaya səbəb ola bilər?",
+      "_yoast_wpseo_metadesc": "Soyuq qida və içkilərlə əlaqələndirilən səyirici aritmiya epizodları haqqında ingilis dilində sorğu əsaslı yazı.",
+      "_yoast_wpseo_focuskw": "səyirici aritmiya və soyuq içki"
+    },
+    "qualityPriority": "P2",
+    "qualityNotes": "Özünü seçən 101 iştirakçılı sorğu səbəb-nəticə və bütün xəstələrə ümumiləşdirmə üçün kifayət deyil. AZ başlıq və ingilis mətnin auditoriyası, orijinal müəllif və istifadə hüquqları açıqlanmalıdır.",
+    "relatedPostIds": [
+      6803,
+      6513
+    ],
+    "language": "az+en",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "seyirici aritmiya ve soyuq icki",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6743,
+    "slug": "urine-test-may-reveal-4x-risk-of-cardiovascular-death-in-type-2-diabetes-patients",
+    "after": {
+      "_yoast_wpseo_title": "Albuminuria and cardiovascular risk in type 2 diabetes",
+      "_yoast_wpseo_metadesc": "An English-language article on urine albumin testing, UACR and cardiovascular risk in people with type 2 diabetes.",
+      "_yoast_wpseo_focuskw": "albuminuria cardiovascular risk type 2 diabetes"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Dördqat nisbi riskin populyasiyası və mütləq risk aydınlaşdırılmalıdır. Bayer dəstəyi və məsləhətçi əlaqələri görünən saxlanmalı; xarici mətn sayt həkiminin orijinal yazısı kimi təqdim edilməməlidir.",
+    "relatedPostIds": [
+      6667
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "albuminuria cardiovascular risk type 2 diabetes",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6739,
+    "slug": "paroxysmale-supraventrikulare-tachykardien",
+    "after": {
+      "_yoast_wpseo_title": "PSVT: Studien zu Etripamil-Nasenspray",
+      "_yoast_wpseo_metadesc": "Deutschsprachiger Überblick zu paroxysmalen supraventrikulären Tachykardien und Studien zum Etripamil-Nasenspray.",
+      "_yoast_wpseo_focuskw": "Etripamil bei PSVT"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "2025-ci ilə aid gözlənilən təsdiq və əlçatanlıq xəbərləri indiki vəziyyət kimi göstərilməməlidir. Təlimat, yerli əlçatanlıq və xəbər tarixi həkim tərəfindən yoxlanmalıdır.",
+    "relatedPostIds": [
+      6803
+    ],
+    "language": "de",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "Etripamil bei PSVT",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6734,
+    "slug": "belastungs-ekg-hilft",
+    "after": {
+      "_yoast_wpseo_title": "Belastungs-EKG bei ANOCA: Studienergebnisse",
+      "_yoast_wpseo_metadesc": "Deutschsprachiger Studienbericht zur Aussagekraft des Belastungs-EKG bei ANOCA, mikrovaskulären Störungen und Koronarspasmen.",
+      "_yoast_wpseo_focuskw": "Belastungs-EKG bei ANOCA"
+    },
+    "qualityPriority": "P2",
+    "qualityNotes": "Seçilmiş 163 xəstənin nəticələri hamıya şamil edilməməlidir; vazospazm üzrə nəticələr mənfi EKQ ilə bütün səbəblərin istisnasını dəstəkləmir. Orijinal mənbə və istifadə hüquqları yoxlanmalıdır.",
+    "relatedPostIds": [
+      6807,
+      463
+    ],
+    "language": "de",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "Belastungs-EKG bei ANOCA",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6728,
+    "slug": "alkoqolun-ureye-tesiri",
+    "after": {
+      "_yoast_wpseo_title": "Alkoqolun ürəyə təsiri: nə qədər təhlükəlidir?",
+      "_yoast_wpseo_metadesc": "Alkoqol ürəyə necə təsir edir — ritm pozğunluğu, təzyiq və ürək əzələsi. Kardioloq Dr. Kənan Əhmədovdan izah.",
+      "_yoast_wpseo_focuskw": "alkoqolun ürəyə təsiri"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Alkoqolun təsirlərinin geridönənliyi barədə qəti ümumiləşdirmələr mənbələndirilməlidir. Bayram yazısındakı təhlükəsiz doza ifadəsi ilə uyğunlaşdırılmalıdır; çılpaq sosial keçid əvəzinə aydın istinad lazımdır.",
+    "relatedPostIds": [
+      6660,
+      6803
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "alkoqolun ureye tesiri",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6721,
+    "slug": "qanda-olan-hormonlarin-urek-xestelikleri-ile-elaqesi",
+    "after": {
+      "_yoast_wpseo_title": "Cinsi hormonların ürək sağlamlığına təsiri",
+      "_yoast_wpseo_metadesc": "Estrogen, progesteron və testosteronun ürək-damar sağlamlığı ilə əlaqəsi, menopauza və stress barədə məqalə.",
+      "_yoast_wpseo_focuskw": "cinsi hormonlar və ürək sağlamlığı"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Köhnə metadata qalxanabənzər vəzi haqqında idi, mətn isə cinsi hormonlardan bəhs edir. Hormonların qoruyucu təsiri iddiaları mənbə və məhdudiyyətlərlə verilməli, profilaktik hormon təyini mənası yaranmamalıdır.",
+    "relatedPostIds": [
+      6715
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "cinsi hormonlar ve urek saglamligi",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6715,
+    "slug": "urek-xesteliklerinin-yaranmasinda-qadinlar-ve-kisiler-arasinda-ferqler-varmi",
+    "after": {
+      "_yoast_wpseo_title": "Ürək xəstəliyi: qadın və kişi arasında fərqlər",
+      "_yoast_wpseo_metadesc": "Ürək xəstəlikləri qadınlarda və kişilərdə necə fərqlənir — əlamətlər, risklər və diaqnostika. Kardioloq izahı.",
+      "_yoast_wpseo_focuskw": "ürək xəstəliyi qadın kişi fərqi"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Qadınlarda sinə ağrısının əsasən olmadığı və aritmiyanın cinslər üzrə yayılması iddiaları yoxlanmalıdır. AHA qadınlarda da ən çox rastlanan infarkt əlamətinin sinə narahatlığı olduğunu göstərir.",
+    "relatedPostIds": [
+      6797,
+      6721
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "urek xesteliyi qadin kisi ferqi",
+    "medicalSourceIds": [
+      "S3"
+    ]
+  },
+  {
+    "id": 6706,
+    "slug": "yuksek-qan-tezyiqinin-dermansiz-idare-olunmasinin-10-yolu",
+    "after": {
+      "_yoast_wpseo_title": "Yüksək təzyiqin idarəsi: həyat tərzində 10 dəyişiklik",
+      "_yoast_wpseo_metadesc": "Yüksək qan təzyiqinin idarəsində çəki, duz, fiziki fəallıq, qidalanma, alkoqol, siqaret və stressin rolu barədə 10 yanaşma.",
+      "_yoast_wpseo_focuskw": "yüksək təzyiq və həyat tərzi"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Girişdə təsirlərin cəmlənməsi, FAQ-da tam cəmlənməməsi ziddiyyətlidir. Təzyiq azalması rəqəmlərinə mənbə verilməli; stress nəticəsində yaranmanı orqanik xəstəliyi istisna edən meyar saymaq olmaz.",
+    "relatedPostIds": [
+      6182,
+      6844
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "yuksek tezyiq ve heyat terzi",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6693,
+    "slug": "corablarim-ayaqlarima-iz-salib-asagi-etraf-odemleri-ne-sbebden-olur",
+    "after": {
+      "_yoast_wpseo_title": "Ayaqda corab izi və ödem: mümkün səbəblər",
+      "_yoast_wpseo_metadesc": "Ayaqda corab izi və şişkinlik nə ilə bağlı ola bilər? Ürək, böyrək, venoz və digər səbəblər haqqında kardioloqun izahı.",
+      "_yoast_wpseo_focuskw": "ayaqda corab izi və ödem"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Ödemin rəng və sərtliyinə əsasən səbəbini müəyyən etmək olmaz. Birtərəfli ağrılı şişkinlik və hamiləlikdə əlavə təhlükə əlamətləri üçün qiymətləndirmə çərçivəsi lazımdır.",
+    "relatedPostIds": [
+      6789,
+      6480
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "ayaqda corab izi ve odem",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6688,
+    "slug": "kalium-qan-tezyiqinin-enmesine-sebeb-olurmu",
+    "after": {
+      "_yoast_wpseo_title": "Kalium qan təzyiqini endirirmi?",
+      "_yoast_wpseo_metadesc": "Kaliumun qan təzyiqinə təsiri — hansı qidalarda var və ürək üçün əhəmiyyəti. Kardioloq Dr. Kənan Əhmədovdan.",
+      "_yoast_wpseo_focuskw": "kalium qan təzyiqi"
+    },
+    "qualityPriority": "P0",
+    "qualityNotes": "Qida cədvəlinin vahidi qram göstərilib, yüzlərlə olan rəqəmlər milliqramla yoxlanmalıdır; porsiyalar da mənbəyə bağlanmalıdır. Böyrək xəstəliyi və dərmanlarla hiperkalemiya riski dəqiqləşdirilməlidir.",
+    "relatedPostIds": [
+      6846,
+      6182
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "kalium qan tezyiqi",
+    "medicalSourceIds": [
+      "S6"
+    ]
+  },
+  {
+    "id": 6684,
+    "slug": "qan-tezyiqim-asagidir-hipotenziyani-mualice-etmek-lazimdirmi",
+    "after": {
+      "_yoast_wpseo_title": "Aşağı qan təzyiqi: hipotenziya nə zaman əhəmiyyətlidir?",
+      "_yoast_wpseo_metadesc": "Aşağı qan təzyiqinin mümkün səbəbləri, fizioloji hipotenziya, ortostatik və yeməkdən sonrakı təzyiq enməsi barədə məlumat.",
+      "_yoast_wpseo_focuskw": "aşağı qan təzyiqi"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "120/80-dən 20% aşağı izahı ilə 90/60 meyarı qarışır. Simptomsuz hal, simptomatik hipotoniya və təcili hallar ayrılmalıdır; təkrarlanan sosial keçidlər təmizlənməlidir.",
+    "relatedPostIds": [
+      6810
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "asagi qan tezyiqi",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6680,
+    "slug": "nefesi-derinden-ala-bilmirem-da-kosta-sindromu",
+    "after": {
+      "_yoast_wpseo_title": "Dərindən nəfəs ala bilmirəm: Da Kosta sindromu",
+      "_yoast_wpseo_metadesc": "Dərindən nəfəs ala bilməmək şikayəti, hiperventilyasiya və Da Kosta sindromu barədə izah; digər səbəblərin qiymətləndirilməsi.",
+      "_yoast_wpseo_focuskw": "dərindən nəfəs ala bilmirəm"
+    },
+    "qualityPriority": "P0",
+    "qualityNotes": "Kağız və plastik paketə təkrar nəfəsalma məsləhəti ANZCOR ilə ziddiyyətlidir və təcili həkim redaktəsi tələb edir. Diaqnostik provokasiya təsviri evdə tətbiq kimi anlaşılmamalı; yayılma rəqəmləri mənbələndirilməlidir.",
+    "relatedPostIds": [
+      6797,
+      6495
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "derinden nefes ala bilmirem",
+    "medicalSourceIds": [
+      "S1"
+    ]
+  },
+  {
+    "id": 6674,
+    "slug": "cardiac-amyloidosis-key-points",
+    "after": {
+      "_yoast_wpseo_title": "Cardiac amyloidosis: 2023 ACC consensus key points",
+      "_yoast_wpseo_metadesc": "Key points from the 2023 ACC consensus on cardiac amyloidosis: AL and ATTR diagnosis, imaging and treatment considerations.",
+      "_yoast_wpseo_focuskw": "cardiac amyloidosis 2023 ACC consensus"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "2023 məzmunu arxiv kimi göstərilməlidir. Tafamidisin yeganə FDA təsdiqli ATTR-CM dərmanı olması artıq aktual deyil: acoramidis də təsdiqlənib. Azərbaycanda əlçatanlıq ayrıca yoxlanmalıdır.",
+    "relatedPostIds": [
+      6768
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "cardiac amyloidosis 2023 ACC consensus",
+    "medicalSourceIds": [
+      "S5"
+    ]
+  },
+  {
+    "id": 6667,
+    "slug": "chronic-kidney-disease-and-risk-management-standards-of-care-in-diabetes-2024",
+    "after": {
+      "_yoast_wpseo_title": "Diabetic kidney disease: ADA 2024 recommendations",
+      "_yoast_wpseo_metadesc": "Selected ADA Standards of Care 2024 recommendations on diabetic kidney disease, albuminuria, eGFR and cardiovascular risk management.",
+      "_yoast_wpseo_focuskw": "diabetic kidney disease ADA 2024"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "İllik ADA 2024 sənədi aktual 2026 təlimatı kimi təqdim edilməməlidir. İxtisar olunmuş tövsiyələrin populyasiyası, məhdudiyyətləri və orijinal mənbə ilə uyğunluğu həkim tərəfindən yoxlanmalıdır.",
+    "relatedPostIds": [
+      6743,
+      6573
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "diabetic kidney disease ADA 2024",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6660,
+    "slug": "yeni-il-qabagi-urek-xestelerine-qidalanma-ile-bagli-meslehetler",
+    "after": {
+      "_yoast_wpseo_title": "Ürək xəstələri üçün bayram qidalanma məsləhətləri",
+      "_yoast_wpseo_metadesc": "Bayram süfrəsində ürək xəstələri üçün qidalanma məsləhətləri — duz, yağ və porsiya. Kardioloq tövsiyələri.",
+      "_yoast_wpseo_focuskw": "ürək xəstələri üçün qidalanma"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "25–26 dekabr bayramının adı və İsveçin 2022 dünya çempionatında iştirakı barədə faktlar düzəldilməlidir. Alkoqolun təhlükəsiz miqdarı digər yazı ilə ziddiyyətlidir; sakitləşdirici bitki tövsiyələrinin sübut və əks-göstərişləri yoxlanmalıdır.",
+    "relatedPostIds": [
+      6728,
+      6846
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "urek xesteleri ucun qidalanma",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6653,
+    "slug": "valerian-korvalol-valokordin-bunlar-urek-dermanlaridirmi",
+    "after": {
+      "_yoast_wpseo_title": "Valerian, Korvalol və Valokordin ürək dərmanıdırmı?",
+      "_yoast_wpseo_metadesc": "Valerian, Korvalol və Valokordinin tərkibi, istifadə məqsədi və ürək şikayətləri zamanı nə üçün ayrıca qiymətləndirmə lazım olduğu barədə izah.",
+      "_yoast_wpseo_focuskw": "Korvalol və Valokordin"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Fenobarbital, asılılıq, mənşə və ölkələr üzrə qadağa tarixləri rəsmi mənbə tələb edir. Sinə ağrısında bu vasitələrə arxalanmamaq və təcili əlamətləri ayırmaq izah edilməlidir.",
+    "relatedPostIds": [
+      6797
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "Korvalol ve Valokordin",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6645,
+    "slug": "infarkt-tek-urekde-olurmu",
+    "after": {
+      "_yoast_wpseo_title": "İnfarkt yalnız ürəkdə olur? Orqanlara görə növləri",
+      "_yoast_wpseo_metadesc": "İnfarkt anlayışı və ürəkdən başqa beyin, ağciyər, bağırsaq, göz və digər orqanlarda qan dövranı pozğunluqları barədə izah.",
+      "_yoast_wpseo_focuskw": "infarkt hansı orqanlarda olur"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Göz üçün 40–50 dəqiqəlik sərhəd, ağciyər emboliyasının tam sağalması və hiss edilən ağrı haqqında qəti ifadələr yoxlanmalıdır. Emboliya, infarkt və varikoz eyniləşdirilməməlidir; ingilis şəkil qeydləri redaktə tələb edir.",
+    "relatedPostIds": [
+      463,
+      6797
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "infarkt hansi orqanlarda olur",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6639,
+    "slug": "guidelines-for-preventing-and-treating-vitamin-d-deficiency-vitamin-d-catismazligi-mualicesi",
+    "after": {
+      "_yoast_wpseo_title": "Vitamin D: disease prevention — 2024 guideline",
+      "_yoast_wpseo_metadesc": "Selected recommendations from the Endocrine Society's 2024 guideline on vitamin D for disease prevention in generally healthy populations.",
+      "_yoast_wpseo_focuskw": "vitamin D disease prevention"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Əsas başlıq və URL çatışmazlığın müalicəsini vəd edir, mətn isə 2024 xəstəlik profilaktikası təlimatıdır. SEO vəd düzəldildi; əsas başlıq ayrıca redaktə tələb edir. İl səssizcə yenilənməməli, çatışmazlıq müalicəsi kimi istifadə edilməməlidir.",
+    "relatedPostIds": [
+      6846
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "vitamin D disease prevention",
+    "medicalSourceIds": [
+      "S4"
+    ]
+  },
+  {
+    "id": 6631,
+    "slug": "multimodality-imaging-in-cardiac-masses",
+    "after": {
+      "_yoast_wpseo_title": "Cardiac masses: multimodality imaging overview",
+      "_yoast_wpseo_metadesc": "A brief overview of echocardiography, CT and MRI in evaluating cardiac masses, with imaging clues for thrombus and tumours.",
+      "_yoast_wpseo_focuskw": "cardiac masses imaging"
+    },
+    "qualityPriority": "P2",
+    "qualityNotes": "Qısa həkim xülasəsi kimi təqdim edilməlidir. MRT və kontrast tutulması üzrə qəti ifadələrə məhdudiyyət və ilkin istinad verilməlidir; şəkil daxilindəki məlumat mətnlə də əlçatan olmalıdır.",
+    "relatedPostIds": [
+      6793
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "cardiac masses imaging",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6625,
+    "slug": "urayim-bezen-vurur-bezen-yox",
+    "after": {
+      "_yoast_wpseo_title": "Ürəyin fasilələrlə döyünməsi: aritmiya və müayinə",
+      "_yoast_wpseo_metadesc": "Ürək döyüntüsündə fasilə hissi, taxikardiya, bradikardiya və səyirici aritmiya; səbəbin araşdırılmasında EKQ və Holterin rolu.",
+      "_yoast_wpseo_focuskw": "ürəyin fasilələrlə döyünməsi"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Metadata yalnız ekstrasistoliya deyirdi, mətn isə müxtəlif aritmiyaları əhatə edir. 60–90 nəbzin həmişə narahatlıq yaratmaması fikri klinik vəziyyətlə məhdudlaşdırılmalıdır. Aritmiya yazısı ilə təkrarlanan hissələr ayrılmalıdır.",
+    "relatedPostIds": [
+      6803,
+      6807
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "ureyin fasilelerle doyunmesi",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6618,
+    "slug": "treatment-of-dyslipidemia-in-common-liver-diseases-qaraciyer-xestelikleri-zamani-dislipidemiyanin-mualicesi",
+    "after": {
+      "_yoast_wpseo_title": "Dyslipidemia in liver disease: a 2018 review",
+      "_yoast_wpseo_metadesc": "A 2018 review of dyslipidemia management in common liver diseases, including NAFLD, viral hepatitis, cholestasis and cirrhosis.",
+      "_yoast_wpseo_focuskw": "dyslipidemia in liver disease"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "2018 icmalı və daha köhnə təlimatlar əsasında dərman məsləhətləri aktual yoxlama tələb edir. OCA daxil olmaqla dərmanların statusu və xüsusi qaraciyər qrupları yenidən yoxlanmalı, orijinal müəllif və istifadə hüquqları göstərilməlidir.",
+    "relatedPostIds": [
+      6795
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "dyslipidemia in liver disease",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6603,
+    "slug": "guidelines-for-the-diagnosis-and-management-of-diabetic-ketoacidosis",
+    "after": {
+      "_yoast_wpseo_title": "Diabetic ketoacidosis: diagnosis and management overview",
+      "_yoast_wpseo_metadesc": "A brief English-language overview of diabetic ketoacidosis, covering diagnosis, treatment principles and references to clinical guidelines.",
+      "_yoast_wpseo_focuskw": "diabetic ketoacidosis overview"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Böyüklər və pediatrik istinadlar qarışıb; auditoriya ayrılmalıdır. 2024 hiperglisemik böhran konsensusu üzrə yenilənmə və diaqnostik meyar yoxlaması lazımdır. Qısa mətn tam müalicə təlimatı kimi təqdim edilməməlidir.",
+    "relatedPostIds": [
+      6667
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "diabetic ketoacidosis overview",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6594,
+    "slug": "vasculitis",
+    "after": {
+      "_yoast_wpseo_title": "Vasculitis: classification and cardiovascular risk",
+      "_yoast_wpseo_metadesc": "Vasculitis classified by vessel size — large, medium and small vessel disease — and why chronic vascular inflammation raises cardiovascular risk.",
+      "_yoast_wpseo_focuskw": "vasculitis classification"
+    },
+    "qualityPriority": "P2",
+    "qualityNotes": "Qısa təsnifat xülasəsi üçün məqsəd və istinad aydınlaşdırılmalıdır. Diaqramdakı məlumat əlçatan mətnlə də verilməli; tam diaqnostika və müalicə təlimatı vəd edilməməlidir.",
+    "relatedPostIds": [],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "vasculitis classification",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6589,
+    "slug": "managing-hypertension-in-pregnancy-hamilelik-zamani-yuksek-qan-tezyiqinin-mualicesi",
+    "after": {
+      "_yoast_wpseo_title": "Hypertension in pregnancy: clinical overview",
+      "_yoast_wpseo_metadesc": "An English-language overview of hypertension in pregnancy, its classification and treatment considerations, with clinical references.",
+      "_yoast_wpseo_focuskw": "hypertension in pregnancy"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Dərmanların təhlükəsizliyi barədə ümumi ifadələr göstəriş və hamiləlik mərhələsinə görə yoxlanmalıdır. 2022 istinadları və hazırkı ESC tövsiyələri ilə uyğunluğa həkim baxışı lazımdır.",
+    "relatedPostIds": [
+      6182
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "hypertension in pregnancy",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6585,
+    "slug": "cold-weather-heart-attacks-preemptive-valve-procedures-flop-better-bleeding-score",
+    "after": {
+      "_yoast_wpseo_title": "Cardiology news: MINOCA, valve trials and bleeding risk",
+      "_yoast_wpseo_metadesc": "An October 2024 cardiology news roundup covering MINOCA in cold weather, valve intervention trials and bleeding risk assessment.",
+      "_yoast_wpseo_focuskw": "cardiology news October 2024"
+    },
+    "qualityPriority": "P2",
+    "qualityNotes": "2024 xəbər icmalı olduğu görünməlidir; yalnız soyuq hava mövzusu bütün mətni əhatə etmir. Sınaq nəticələri bütün qapaq müdaxilələrinə ümumiləşdirilməməli, xarici xəbər mətninin istifadə hüquqları yoxlanmalıdır.",
+    "relatedPostIds": [
+      463,
+      6517
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "cardiology news October 2024",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6580,
+    "slug": "entzundliche-ursachen-von-schlaganfallen-diagnostik-und-therapie-isemik-insultun-iltihabi-sebebleri-diaqnostika-ve-mualicesi",
+    "after": {
+      "_yoast_wpseo_title": "Entzündliche Ursachen von Schlaganfällen",
+      "_yoast_wpseo_metadesc": "Ischämischer Schlaganfall durch Vaskulitis und andere entzündliche Ursachen — Diagnostik und Therapie im Überblick (Der Nervenarzt 10/2024).",
+      "_yoast_wpseo_focuskw": "entzündliche Ursachen Schlaganfall"
+    },
+    "qualityPriority": "P2",
+    "qualityNotes": "2024 alman dilli ixtisas mətninin orijinal müəllifi, mənbəsi və istifadə hüquqları aydınlaşdırılmalıdır. Uzun mətn yerli pasiyent məzmunundan auditoriya baxımından ayrılmalıdır.",
+    "relatedPostIds": [
+      6645
+    ],
+    "language": "de",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "entzundliche Ursachen Schlaganfall",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6573,
+    "slug": "doak-therapy-in-patients-with-kidney-disease",
+    "after": {
+      "_yoast_wpseo_title": "DOACs in kidney disease: anticoagulation considerations",
+      "_yoast_wpseo_metadesc": "A review of DOAC use in kidney disease, including renal clearance, dialysis and drug interactions in kidney transplant recipients.",
+      "_yoast_wpseo_focuskw": "DOACs in kidney disease"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Metadata eGFR üzrə doza cədvəli vəd edirdi, mətn sadəcə xülasədir. Köhnə gələcək sınaq ifadələri tarixlənməli, dializ və transplantasiya üzrə tövsiyələr cari mənbə ilə yoxlanmalıdır.",
+    "relatedPostIds": [
+      6667,
+      6513
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "DOACs in kidney disease",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6521,
+    "slug": "aorta-size",
+    "after": {
+      "_yoast_wpseo_title": "Aortic aneurysm and dissection: mechanisms and types",
+      "_yoast_wpseo_metadesc": "An overview based on a 2014 review of aortic aneurysm and dissection, medial degeneration, and the Stanford and DeBakey classifications.",
+      "_yoast_wpseo_focuskw": "aortic aneurysm and dissection"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Metadata normal diametr və əməliyyat hədləri vəd edirdi, mətn əsasən mexanizm və təsnifatdır. 2014 mənbə arxiv kimi göstərilməli; normal ölçü və müdaxilə meyarları ayrıca cari mənbə tələb edir.",
+    "relatedPostIds": [],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "aortic aneurysm and dissection",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6517,
+    "slug": "mechanical-indications-for-anticoagulation",
+    "after": {
+      "_yoast_wpseo_title": "Anticoagulation after valve surgery: INR goals",
+      "_yoast_wpseo_metadesc": "INR targets, aspirin and bridging by valve type — mechanical, bioprosthetic, repair and LVAD. Quick reference from the 2020 ACC/AHA valve guideline.",
+      "_yoast_wpseo_focuskw": "mechanical valve anticoagulation"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "2020 ACC/AHA əsaslı cədvəlin tarixi saxlanmalıdır. Mexaniki/bioprotez qapaq və LVAD üzrə INR və əlavə antitrombotik seçimlərinin bütün xəstələrə şamil edilməməsi həkim tərəfindən yoxlanmalıdır.",
+    "relatedPostIds": [
+      6513
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "mechanical valve anticoagulation",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6513,
+    "slug": "atrial-fibrillation-treatment",
+    "after": {
+      "_yoast_wpseo_title": "Atrial fibrillation treatment: 2023 guideline review",
+      "_yoast_wpseo_metadesc": "AF staging, CHA2DS2-VASc and HAS-BLED, DOAC versus warfarin, rate versus rhythm control — a one-page review of the 2023 ACC/AHA/ACCP/HRS guideline.",
+      "_yoast_wpseo_focuskw": "atrial fibrillation treatment"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Erkən ritm nəzarətinin faydası ilə ölümə təsirin olmaması ifadələri populyasiya və tədqiqatlara görə ayrılmalıdır. Son mərhələ böyrək xəstəliyində varfarinin həmişə seçilməsi mənası yoxlanmalıdır.",
+    "relatedPostIds": [
+      6384,
+      6573
+    ],
+    "language": "en",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "atrial fibrillation treatment",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6495,
+    "slug": "ureyime-oksigen-catmir",
+    "after": {
+      "_yoast_wpseo_title": "Ürəyə oksigen çatmır: səbəblər və müayinə",
+      "_yoast_wpseo_metadesc": "Ürəyə oksigen çatmaması şikayəti, hipoksiya, tənəffüs problemləri və anemiya kimi mümkün səbəblər və müayinə barədə izah.",
+      "_yoast_wpseo_focuskw": "ürəyə oksigen çatmır"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Metadata angina ilə məhdud idi, mətn daha geniş hipoksiyanı əhatə edir. Antihipoksant və bitki vasitələrinin faydası iddiaları sübut və fərdi göstəriş tələb edir; təcili əlamətlər ayrılmalıdır.",
+    "relatedPostIds": [
+      6797,
+      6680
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "ureye oksigen catmir",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6480,
+    "slug": "ureyime-su-yigilib-eslinde-bu-ne-demekdir",
+    "after": {
+      "_yoast_wpseo_title": "Ürək ətrafında maye: perikardial efüziya nədir?",
+      "_yoast_wpseo_metadesc": "Ürək ətrafında maye yığılması, EXO-KQ ilə qiymətləndirmə, perikardial efüziya və müdaxilə haqqında kardioloqun izahı.",
+      "_yoast_wpseo_focuskw": "ürək ətrafında maye"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "İynənin ürək boşluğuna yeridilməsi ifadəsi perikard boşluğu ilə dəqiqləşdirilməlidir. Drenaj tək maye həcmindən asılı deyil; səbəblər başlığının altında izahlı mətn çatışmır.",
+    "relatedPostIds": [
+      6793,
+      6789
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "urek etrafinda maye",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6384,
+    "slug": "neue-esc-praxisleitlinien-vorhofflimmern-was-sich-geandert-hat",
+    "after": {
+      "_yoast_wpseo_title": "ESC-Leitlinien Vorhofflimmern 2024: was neu ist",
+      "_yoast_wpseo_metadesc": "Die aktualisierten ESC-Praxisleitlinien zum Vorhofflimmern (2024): AF-CARE-Konzept, Antikoagulation, Frequenz- und Rhythmuskontrolle im Überblick.",
+      "_yoast_wpseo_focuskw": "ESC Leitlinien Vorhofflimmern"
+    },
+    "qualityPriority": "P2",
+    "qualityNotes": "2024 ESC yeniliklərinin alman dilli xülasəsi kimi tarixi və auditoriyası saxlanmalıdır. Orijinal mənbə və istifadə hüquqları, sonrakı düzəlişlərə ehtiyac yoxlanmalıdır.",
+    "relatedPostIds": [
+      6513
+    ],
+    "language": "de",
+    "primaryIntent": "Peşəkar məlumat/xülasə",
+    "keywordASCII": "ESC Leitlinien Vorhofflimmern",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6380,
+    "slug": "yuksek-qan-tezyiqi-hansi-hallarda-yaranir",
+    "after": {
+      "_yoast_wpseo_title": "Yüksək qan təzyiqi hansı hallarda yaranır?",
+      "_yoast_wpseo_metadesc": "Yüksək qan təzyiqinin (hipertoniya) səbəbləri və risk faktorları — kardioloq Dr. Kənan Əhmədovdan izah.",
+      "_yoast_wpseo_focuskw": "yüksək qan təzyiqi səbəbləri"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Stress və panikanın ikincili hipertoniyanın əsas səbəbi kimi təqdimatı, sakitləşdirici ilə sürətli təzyiq salma ifadələri həkim yoxlaması tələb edir. 135/85 həddinin ölçmə şəraiti göstərilməlidir.",
+    "relatedPostIds": [
+      6182,
+      6810
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "yuksek qan tezyiqi sebebleri",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 6182,
+    "slug": "hipertoniya-xesteliyi",
+    "after": {
+      "_yoast_wpseo_title": "Hipertoniya (yüksək qan təzyiqi): əlamətlər və müalicə",
+      "_yoast_wpseo_metadesc": "Hipertoniya (yüksək qan təzyiqi) nədir, əlamətləri, təhlükələri və müalicəsi — kardioloq Dr. Kənan Əhmədovdan.",
+      "_yoast_wpseo_focuskw": "hipertoniya"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "135/90 və 140/90 hədləri eyni mətndə kontekstsizdir; digər təzyiq yazıları ilə uyğunlaşdırılmalıdır. Ev/klinik ölçmə, diaqnoz və müalicə hədəfi ayrılmalı, təlimat istinadı verilməlidir.",
+    "relatedPostIds": [
+      6810,
+      6706
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "hipertoniya",
+    "medicalSourceIds": []
+  },
+  {
+    "id": 463,
+    "slug": "urek-isemik-xestelikleri",
+    "after": {
+      "_yoast_wpseo_title": "Ürəyin işemik xəstəliyi: əlamətlər və müalicə",
+      "_yoast_wpseo_metadesc": "Ürəyin işemik (koronar) xəstəliyi nədir, əlamətləri, səbəbləri və müalicəsi — kardioloq Dr. Kənan Əhmədovdan.",
+      "_yoast_wpseo_focuskw": "ürək işemik xəstəliyi"
+    },
+    "qualityPriority": "P1",
+    "qualityNotes": "Təkrarlanan giriş yığcamlaşdırılmalı, angioplastikanın açıq əməliyyatla fərqi göstərilməli, təcili əlamətlər və ilkin mənbə əlavə edilməlidir.",
+    "relatedPostIds": [
+      6797,
+      6805
+    ],
+    "language": "az",
+    "primaryIntent": "Məlumatlandırıcı",
+    "keywordASCII": "urek isemik xesteliyi",
+    "medicalSourceIds": []
+  }
+]

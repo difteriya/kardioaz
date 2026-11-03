@@ -1,12 +1,12 @@
+import { localizedMetadata } from "@/lib/localized-metadata";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PulseMark } from "@/components/pulse-mark";
 import { BookingButton } from "@/components/booking-button";
 import { JsonLd } from "@/components/json-ld";
 import { organizationSchema, breadcrumbSchema, physicianSchema } from "@/lib/schema";
-import { CONTACT, SITE } from "@/lib/site";
+import { CONTACT } from "@/lib/site";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Kardioloq ilə əlaqə",
   description:
     "Kardioloq Dr. Kənan Əhmədov ilə əlaqə — telefon, e-poçt və ünvan. Onlayn randevu üçün keçid.",
@@ -99,3 +99,5 @@ export default function ContactPage() {
     </div>
   );
 }
+
+export async function generateMetadata(): Promise<Metadata> { return localizedMetadata(metadata, "/elaqe"); }

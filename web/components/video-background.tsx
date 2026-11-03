@@ -1,3 +1,6 @@
+"use client";
+import { useLocale } from "./locale-context";
+import { localizeTree } from "@/lib/i18n-tree";
 import { PulseMark } from "./pulse-mark";
 import { BookingButton } from "./booking-button";
 
@@ -9,12 +12,13 @@ import { BookingButton } from "./booking-button";
 const VIDEO_ID = "Z8Mu_abYW78";
 
 export function VideoBackground() {
+  const { locale, messages } = useLocale();
   const src =
     `https://www.youtube-nocookie.com/embed/${VIDEO_ID}` +
     `?autoplay=1&mute=1&loop=1&playlist=${VIDEO_ID}&controls=0&modestbranding=1` +
     `&rel=0&playsinline=1&disablekb=1&iv_load_policy=3&showinfo=0&fs=0`;
 
-  return (
+  return localizeTree(
     <section className="relative mt-24 w-full">
       <div className="relative h-[72vh] min-h-[460px] w-full overflow-hidden">
         {/* Background video (cover). Scaled up so a 16:9 video fills the band. */}
@@ -46,5 +50,5 @@ export function VideoBackground() {
         </div>
       </div>
     </section>
-  );
+  , messages, locale);
 }

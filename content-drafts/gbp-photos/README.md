@@ -1,8 +1,9 @@
 # GBP üçün şəkillər — hazır fayllar
 
-Hamısı saytdakı orijinal çəkilişdən kəsilib və Google Business Profile-ın
-tələblərinə uyğun ölçüyə salınıb. Fayl adları da SEO-dur — **adları
-dəyişdirmədən** yükləyin, Google fayl adını oxuyur.
+Hamısı saytdakı orijinal çəkilişdən kəsilib və Google Business Profile üçün
+nəzərdə tutulan ölçülərə salınıb. Fayl adları materialı tanımağı asanlaşdırır;
+ölçüləri və məzmunu yükləmə zamanı profilin cari tələbləri ilə tutuşdurun. Fayl adından
+reytinq üstünlüyü vəd edilmir.
 
 | Fayl | GBP-də hara |
 |---|---|
@@ -18,8 +19,8 @@ dəyişdirmədən** yükləyin, Google fayl adını oxuyur.
 | `10-kardioloq-qebulu-kabinet-baki.jpg` | Əlavə — "Interior / Qəbul otağı" |
 | `11-kardioloq-konsultasiyasi-baki.jpg` | Əlavə — "At work" |
 
-Yükləmə sırası: əvvəl logo, sonra cover, sonra qalanları. Google ilk yüklənən
-şəkillərə daha çox baxış verir.
+Tövsiyə olunan təşkilati sıra: əvvəl logo, sonra cover, sonra qalanları. Yüklənmə
+sırasının baxış sayına təsiri bu layihədə ölçülməyib.
 
 ## Hələ çatışmayan iki şəkil — bunları özünüz çəkməlisiniz
 

@@ -66,8 +66,17 @@ function target(pathname: string): string | null {
 }
 
 export default function proxy(request: NextRequest) {
+  const match = request.nextUrl.pathname.match(/^\/(en|ru)(\/.*)?$/);
+  if (match) {
+    const headers = new Headers(request.headers);
+    headers.set("x-kardio-locale", match[1]);
+    return NextResponse.next({ request: { headers } });
+  }
+  // Never allow a public caller to choose the HTML language using a forged header.
+  const headers = new Headers(request.headers);
+  headers.set("x-kardio-locale", "az");
   const to = target(request.nextUrl.pathname);
-  if (!to) return NextResponse.next();
+  if (!to) return NextResponse.next({ request: { headers } });
 
   const url = request.nextUrl.clone();
   url.pathname = to;

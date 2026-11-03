@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kardio Medical Editorial"
+  short_description: "Review cardiology claims and doctor handoffs"
+  default_prompt: "Use $kardio-medical-editorial for the requested kardio.az task."

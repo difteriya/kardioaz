@@ -1,0 +1,314 @@
+{
+  "cache_type": "google",
+  "analyzed_at": "2026-10-21",
+  "source_url": "https://kardio.az",
+  "source": "Google Search Console API (indexed-state data)",
+  "property": "sc-domain:kardio.az",
+  "credential_method": "Project service account, read-only scope; generic shared skill config absent",
+  "collection_completed_at": "2026-10-20T20:19:06.953Z",
+  "coverage": {
+    "sitemap_urls": 64,
+    "inspected": 64,
+    "indexed_pass": 63,
+    "errors": [],
+    "states": {
+      "Submitted and indexed": 63,
+      "URL is unknown to Google": 1
+    },
+    "canonical_mismatches": [],
+    "rich_result_issues": [],
+    "earliest_crawl": "2026-08-10T19:17:15Z",
+    "latest_crawl": "2026-10-20T20:18:12Z"
+  },
+  "sitemaps": {
+    "current_listed": false,
+    "legacy_entries": 7,
+    "error_total": 1,
+    "warning_total": 34,
+    "entries": [
+      {
+        "path": "https://kardio.az/index.php?option=com_jmap&view=sitemap&format=mobile",
+        "lastSubmitted": "2022-04-12T14:52:42.689Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "type": "sitemap",
+        "lastDownloaded": "2022-04-12T14:52:43.554Z",
+        "warnings": "0",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "33",
+            "indexed": "0"
+          },
+          {
+            "type": "mobile",
+            "submitted": "33",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://kardio.az/index.php?option=com_jmap&view=sitemap&format=images",
+        "lastSubmitted": "2022-04-12T14:52:30.800Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "type": "sitemap",
+        "lastDownloaded": "2022-04-12T14:52:35.504Z",
+        "warnings": "0",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "14",
+            "indexed": "0"
+          },
+          {
+            "type": "image",
+            "submitted": "34",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://www.kardio.az/index.php?option=com_jmap&view=sitemap&format=mobile",
+        "lastSubmitted": "2022-04-12T14:47:48.795Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "type": "sitemap",
+        "lastDownloaded": "2022-08-22T13:24:43.416Z",
+        "warnings": "8",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "62",
+            "indexed": "0"
+          },
+          {
+            "type": "mobile",
+            "submitted": "62",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://www.kardio.az/index.php?option=com_jmap&view=sitemap&format=images",
+        "lastSubmitted": "2022-04-12T14:47:07.871Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "type": "sitemap",
+        "lastDownloaded": "2022-08-23T09:50:56.729Z",
+        "warnings": "10",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "50",
+            "indexed": "0"
+          },
+          {
+            "type": "image",
+            "submitted": "92",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://kardio.az/index.php?option=com_jmap&view=sitemap&format=xml",
+        "lastSubmitted": "2022-04-04T13:18:03.651Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "type": "sitemap",
+        "lastDownloaded": "2022-04-05T12:37:08.293Z",
+        "warnings": "0",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "23",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://www.kardio.az/index.php?option=com_jmap&view=sitemap&format=xml",
+        "lastSubmitted": "2022-04-04T12:52:53.021Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "type": "sitemap",
+        "lastDownloaded": "2022-08-27T22:37:45.051Z",
+        "warnings": "8",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "62",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "http://kardio.az/sitemap_index.xml",
+        "lastSubmitted": "2017-05-02T12:59:04.040Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "lastDownloaded": "2020-07-01T03:28:42.012Z",
+        "warnings": "8",
+        "errors": "1"
+      }
+    ]
+  },
+  "slug_change": {
+    "current": {
+      "url": "https://kardio.az/blog/ureyim-bezen-vurur-bezen-yox",
+      "inspectedAt": "2026-10-20T20:18:09.373Z",
+      "inspectionResult": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:kardio.az&id=h1scvdEvmOh0cEAU21I3mA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "URL is unknown to Google",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "old": {
+      "url": "https://kardio.az/blog/urayim-bezen-vurur-bezen-yox",
+      "inspectedAt": "2026-10-20T20:19:24.067Z",
+      "inspectionResult": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:kardio.az&id=dfJ9UVURY9IaX2lqkxiA0w&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Submitted and indexed",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-10-15T05:57:55Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://kardio.az/blog/urayim-bezen-vurur-bezen-yox",
+          "userCanonical": "https://kardio.az/blog/urayim-bezen-vurur-bezen-yox",
+          "referringUrls": [
+            "https://kardio.az/blog",
+            "https://kardio.az/blog/urayim-b%C9%99z%C9%99n-vurur-b%C9%99z%C9%99n-yox/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Breadcrumbs",
+              "items": [
+                {
+                  "name": "Unnamed item"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "analytics": {
+    "period": {
+      "startDate": "2026-09-21",
+      "endDate": "2026-10-18",
+      "type": "web",
+      "dataState": "final"
+    },
+    "total": {
+      "clicks": 297,
+      "impressions": 16135,
+      "ctr": 0.01840718933994422,
+      "position": 6.376076851564921
+    },
+    "homepage": {
+      "keys": [
+        "https://kardio.az/"
+      ],
+      "clicks": 17,
+      "impressions": 814,
+      "ctr": 0.020884520884520884,
+      "position": 6.1474201474201475
+    },
+    "dateRows": 28,
+    "lastDate": "2026-10-18",
+    "baseline": {
+      "clicks": 294,
+      "impressions": 16132,
+      "ctr": 0.01822464666501364,
+      "position": 6.383461443094471
+    }
+  },
+  "issues": [
+    {
+      "severity": "High",
+      "issue": "Current sitemap absent from submitted sitemap list",
+      "url": "https://kardio.az/sitemap.xml",
+      "evidence": "7 legacy entries returned; current sitemap not listed. This does not mean URLs are unindexed."
+    },
+    {
+      "severity": "High",
+      "issue": "Sitemap URLs without PASS verdict",
+      "urls": [
+        {
+          "url": "https://kardio.az/blog/ureyim-bezen-vurur-bezen-yox",
+          "verdict": "NEUTRAL",
+          "coverageState": "URL is unknown to Google",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        }
+      ]
+    },
+    {
+      "severity": "High",
+      "issue": "Post6625 slug changed; compare indexed status with live old-URL response from technical crawl",
+      "old_url": "https://kardio.az/blog/urayim-bezen-vurur-bezen-yox",
+      "current_url": "https://kardio.az/blog/ureyim-bezen-vurur-bezen-yox",
+      "old_index_status": {
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-10-15T05:57:55Z",
+        "pageFetchState": "SUCCESSFUL",
+        "googleCanonical": "https://kardio.az/blog/urayim-bezen-vurur-bezen-yox",
+        "userCanonical": "https://kardio.az/blog/urayim-bezen-vurur-bezen-yox",
+        "referringUrls": [
+          "https://kardio.az/blog",
+          "https://kardio.az/blog/urayim-b%C9%99z%C9%99n-vurur-b%C9%99z%C9%99n-yox/"
+        ],
+        "crawledAs": "MOBILE"
+      },
+      "current_index_status": {
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+      }
+    }
+  ],
+  "recommendations": [
+    "Separately authorize and submit the current HTTPS sitemap; review legacy sitemap entries after verifying redirects and tracking current processing. No sitemap mutation performed."
+  ],
+  "tool_limitations": [
+    "URL Inspection API describes the indexed version, not a live indexability test; PASS is not a guarantee of ranking or current content recrawl.",
+    "API does not prove absence of manual actions, security issues or temporary removals.",
+    "No configured PSI/CrUX key or GA4 property was established by this specialist.",
+    "Search Analytics data is finalized; query-table data is incomplete/anonymized and page totals should not be summed into query totals."
+  ],
+  "sources": [
+    "https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect",
+    "https://support.google.com/webmasters/answer/9012289",
+    "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap"
+  ]
+}

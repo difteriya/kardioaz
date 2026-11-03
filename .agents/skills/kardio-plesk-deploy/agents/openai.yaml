@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kardio Plesk Deployment"
+  short_description: "Prepare and verify Passenger standalone releases"
+  default_prompt: "Use $kardio-plesk-deploy for the requested kardio.az task."

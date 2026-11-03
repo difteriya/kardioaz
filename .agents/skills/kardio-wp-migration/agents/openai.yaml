@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kardio WordPress Migration"
+  short_description: "Migrate content and verify legacy URL parity"
+  default_prompt: "Use $kardio-wp-migration for the requested kardio.az task."

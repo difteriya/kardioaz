@@ -16,11 +16,19 @@ function transport() {
   return nodemailer.createTransport({
     host: process.env.SMTP_HOST ?? "127.0.0.1",
     port: Number(process.env.SMTP_PORT ?? 54325),
-    secure: false,
+    secure: Number(process.env.SMTP_PORT ?? 54325) === 465,
     auth: process.env.SMTP_USER
       ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS ?? "" }
       : undefined,
   });
+}
+
+// Unlike the historical booking helper, failure propagates to the ECG queue.
+// No health content, names, contact data, attachments or bearer links in mail.
+export async function sendEcgNotice() {
+  if (!process.env.DOCTOR_EMAIL || !process.env.SMTP_HOST) throw new Error("ECG mail not configured");
+  const origin = new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").origin;
+  await transport().sendMail({ from: FROM, to: process.env.DOCTOR_EMAIL, subject: "Yeni müraciət — kardio.az", text: `Yeni müraciət var. Admin hesabınızla daxil olun: ${origin}/admin/ecg` });
 }
 
 const FROM = process.env.SMTP_FROM ?? "kardio.az <randevu@kardio.az>";

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kardio Transactional Email"
+  short_description: "Verify booking mail, SMTP delivery and retries"
+  default_prompt: "Use $kardio-transactional-email for the requested kardio.az task."

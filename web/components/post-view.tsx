@@ -6,6 +6,7 @@ import { PulseMark } from "./pulse-mark";
 import { PostCta } from "./post-cta";
 import { AuthorCard } from "./author-card";
 import { PostLightbox } from "./post-lightbox";
+import { PostViews } from "./post-views";
 import { CommentSection } from "./comment-section";
 import { JsonLd } from "./json-ld";
 import { listComments } from "@/lib/comments";
@@ -13,7 +14,7 @@ import { splitHtmlIntoSections } from "@/lib/html";
 import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { formatDateAz } from "@/lib/format";
 import { LANG_LABEL } from "@/lib/lang";
-import { DOCTOR, SITE } from "@/lib/site";
+import { DOCTOR } from "@/lib/site";
 
 export async function PostView({
   post,
@@ -65,6 +66,7 @@ export async function PostView({
             <time dateTime={post.publishedAt}>{formatDateAz(post.publishedAt)}</time>
             <span aria-hidden>·</span>
             <span>{post.readingMinutes} dəq oxu</span>
+            {post.wpId && <PostViews slug={post.slug} />}
           </div>
           <PulseMark className="mt-6 h-4 w-40 text-pulse" />
 

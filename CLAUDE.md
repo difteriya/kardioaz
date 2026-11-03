@@ -1,90 +1,54 @@
 # kardio.az — Project Context
 
-> Read **[PROJECT-PLAN.md](./PROJECT-PLAN.md)** for the full blueprint. This file is the
-> quick-start context loaded at the top of every session.
+> Verified **2026-10-20**. See [PROJECT-STATUS.md](./PROJECT-STATUS.md) for evidence and the ordered backlog; [PROJECT-PLAN.md](./PROJECT-PLAN.md) for the product specification.
 
-## What this is
-Rebuild of **kardio.az** — a solo cardiologist site (Dr. Kənan Əhmədov, *"Sizin ürək
-həkiminiz"*) — from WordPress/Elementor into a **custom Next.js frontend on a headless
-WordPress backend**. Brand-new design. **SEO is the #1 goal.**
+## Product and implementation
 
-## Locked decisions
-- **Stack:** headless WordPress (content) + Next.js App Router (frontend) + Supabase (app data) + video SDK later.
-- **Hosting:** Hostinger **Node.js** hosting for Next.js; WordPress on a subdomain (e.g. `cms.kardio.az`).
-- **Language:** Azerbaijani only. English/German posts exist and are **intentional (client's choice)** — do not "fix" them.
-- **Priority order:** SEO-first rebuild (Phases 0–3), then features (video consultation, booking).
+Dr. Kənan Əhmədov's cardiology site, rebuilt from WordPress/Elementor. SEO is the primary objective. The public Next.js frontend and headless CMS are **already live**.
 
-## SEO must-knows (core of the project)
-- **Primary goal:** rank for the whole AZ cardiology keyword sector (keyword map + Google Search Console data + gap analysis).
-- **Azerbaijani dual-spelling (CRITICAL):** target BOTH proper and ASCII-folded forms
-  (`ə→e, ü→u, ç→c, ş→s, ğ→g, ö→o, ı→i`). e.g. optimize for **Kənan Əhmədov AND Kenan Ehmedov**,
-  `ürək xəstəliyi` AND `urek xesteliyi`. New slugs = ASCII-folded.
-- **Yoast → Next.js** via WPGraphQL SEO. `MedicalWebPage`/`Physician` schema. E-E-A-T matters (medical YMYL).
-- Preserve existing URLs (`/blog/`, `/hekimler-ucun/`, `/xestelikler/`); 301 only with client approval.
+- **Frontend:** Next.js 16.2.10 App Router, React 19.2.4, standalone output in `web/`.
+- **Content:** WordPress REST + Yoast `yoast_head_json`. WPGraphQL/ACF were planned but do not drive the current frontend; core pages are maintained in TSX/TS.
+- **Hosting:** Plesk VPS / Passenger, not the initial Hostinger plan. DNS is at Cloudflare; apex and CMS resolve to `185.129.1.250`. `www` now redirects to the apex.
+- **App data:** Supabase/Postgres. The live availability API responds, but deployed schema, region, grants and scheduler configuration were not inspected.
+- **Consultation:** LiveKit in the same `web/` app, at `/randevu`, `/konsultasiya/[id]` and `/admin`. A separate booking subdomain is not a current requirement. `video-consult-mvp/` remains a starter scaffold.
+- **Language:** Azerbaijani UI. Intentional English/German posts stay in their original language.
 
-## Content / media
-- 38 posts, 6 pages, 3 categories. Migrate **only used media** (not the full 524-item library).
-- New media provided by owner via a **Google Drive link** (to be shared).
+## Verified live state
 
-## Project skill
-- `.claude/skills/seo-post-optimizer` — per-post SEO optimizer (auto-applies AZ dual-spelling).
-  Loads only when Claude Code is launched with **kardioaz as the project root**.
+- Homepage 200 with the current SEO title **Bakıda kardioloq — Dr. Kənan Əhmədov | ürək həkimi**, Next.js assets and Physician/MedicalOrganization JSON-LD. Exact deployed Git revision is unknown; do not assume it is older than `main`.
+- CMS has **49 published posts**. Canonical categories: blog 26, hekimler-ucun 17, xestelikler 6. WordPress reports 8 memberships in xestelikler because two posts have multiple categories; an empty uncategorized category also exists.
+- Sitemap has **64 URLs**; all returned 200 with canonical tags. All 49 CMS post URLs appear in it. This is current coverage, not proof of Google indexation or old-source parity.
+- `web/proxy.ts` consumes **29** entries in `web/lib/redirect-map.json`. All 29 tested sources return **308**, not 301. The historical 23-entry files are not the runtime source. Language-prefix fallback works; trailing slash removal can add a hop.
+- CMS root redirects to login, CMS robots disallows all, and REST remains readable with noindex headers.
+- GSC access works for **sc-domain:kardio.az**. The submitted sitemap list contains seven legacy entries, not the current `/sitemap.xml`. An owner CSV export is not a prerequisite.
+- `/randevu` and `/api/availability` return 200; the latter returned **18 future open slots** at review time. No real booking, email, patient export or video call was triggered.
+- Production build passed, including TypeScript and postbuild. Lint failed with **10 errors / 6 warnings**. Details and limits: PROJECT-STATUS.
 
-## Status (updated 2026-09-10)
-**⚠ kardio.az IS LIVE** and serving this Next.js app (verified 2026-09-10: `_next`
-assets + our `Physician`/`MedicalOrganization` JSON-LD on the live HTML). The
-"not deployed anywhere" line that stood here until 2026-09-10 was stale.
-**The live build is older than `main`** — it still carries the pre-SEO homepage
-title. Anything committed here only reaches users after a rebuild + redeploy
-(PLESK-DEPLOY.md §C).
+## Product invariants
 
-**Phases 0–2 + 4 are BUILT** in `web/`.
-- Full public site (Home, Haqqımda, Xidmətlər, Bloq + categories, Əlaqə, legal pages),
-  real content pulled from the live `kardio.az` WP REST API.
-- **Phase 4 works end-to-end locally:** slot → book → email double opt-in → confirm →
-  video room → cancel/complete. Local Supabase (Docker) + Mailpit + **LiveKit** (not Daily,
-  not Jitsi — both rejected; see §14.6).
-- Admin panel (`/admin`, tabbed): usage stats, patient directory (edit/delete/export
-  xlsx+CSV), doctor-created bookings, slot calendar, accept/decline.
+- Research proper/ASCII keyword pairs (`ürək / urek`, `Kənan Əhmədov / Kenan Ehmedov`). Keep visible Azerbaijani natural and verify demand from queries. New slugs are ASCII; preserve category prefixes and redirect old URLs before changing live slugs.
+- The app does not persist clinical notes, recordings, chat logs or transferred files. It **does retain name, mobile, email, visit count and first/last visit dates** until deletion is requested. Do not restore the obsolete no-storage/fingerprint model.
+- Completed appointments are eligible for deletion **one hour after completion**, only if cleanup runs. Cancelled/no-show rows have no current purge rule. Consent version is stored; no dedicated acceptance timestamp exists.
+- Identifiable patient photos require applicable written consent. Selected site photos exclude identifiable patients from source folders B/D.
+- Medical drafts need doctor review; legal drafts need qualified review. Live legal pages also display a draft notice and use separate text in `web/lib/legal.ts`.
 
-**⏭ Not done:** Phase 0.5 (keyword research), Phase 5. Phase 3 shipped the front
-end; whether the WordPress side (`cms.kardio.az`) and the redirects went with it is
-unverified — check before assuming.
+## Remaining work — owner order (2026-10-20)
 
-**⚠ Two decisions reversed by the owner (2026-07-17)** — the "we store nothing" posture is
-gone. We now retain patient **name + mobile + email + visit history** indefinitely in a
-`patients` table (still **no medical data**; consultation content is never persisted).
-Privacy policy, consent and disclaimer were rewritten to match — **do not "restore" the old
-no-storage wording**. See PROJECT-PLAN §14.3.
+**Consultation work is deferred by the owner.** Preserve the P0 findings in PROJECT-STATUS for later; do not resume those fixes while working on SEO.
 
-## ⏸ Phase 5 — waiting on owner (ask on the next call)
-Owner asked to start Phase 5, then deferred the scoping questions to a call.
-**Full question list: PROJECT-PLAN.md §11.1.** Short version:
-1. Start with **keyword map + content gaps** (recommended), **Tier-2 automation**, or
-   **rank tracking**?
-2. Can the owner export **Search Console → Performance → Queries** (12 months)?
-3. Phase 5 is post-launch by definition but **Phase 3 never happened** — does launch come
-   first?
+1. **Stage 3:** content-based Yoast review completed on 2026-10-20 for all 49 published posts: 31 metadata triples updated and read back; 18 retained. Only SEO title, meta description and focus keyword changed; article copy, URLs and status preserved. See [the per-post report](./content-drafts/yoast-review-2026-10-20.md). Content fixes remain: first doctor review of rebreathing advice (6680), potassium units (6688) and chest-pain timing (6797), then the other medical/source/structure/internal-link issues in the report. Do not infer clinical approval from a WordPress modified timestamp.
+2. **Stage 3:** current-sitemap submission/indexation checks, GSC keyword/content-gap map, then lint/relevant quality checks. On 2026-10-21, after the owner explicitly confirmed doctor review, posts 6182 (high blood pressure overview) and 6706 (lifestyle management) received full title/body/excerpt/Yoast updates with sources and mutual links. Both CMS read-backs and live metadata/body-link/schema checks passed; URLs/status/categories/images were preserved. See [the publication record](./content-drafts/hypertension-review-2026-10-21.html). Google recrawl/ranking effects remain unmeasured.
+3. **Stage 4, after stage 3:** GBP/local data, consent-aware analytics, WordPress webhook verification and technical performance/data-adapter improvements.
+4. **Deferred:** consultation ownership/admin sessions, booking/RPC integrity, cleanup, transactional mail and consultation legal review. These are unresolved, not waived.
+5. **Later:** reminders, dedicated rescheduling, optional automation, payments/WhatsApp/self-hosting when requested.
 
-## TODO / reminders
-- ✅ Security: temporary `claude` WP admin account removed (2026-07-14).
-- ✅ Google Drive media received (2026-07-17): 5 folders / 80 photos. 8 selected into
-  `web/public/images/` and wired across Home, Haqqımda, Xidmətlər, Randevu, og:image and
-  `Physician` schema. Source manifest: `web/.drive-manifest.json`.
-  **⚠️ Folders B and D contain identifiable patients — none used. Publishing those needs the
-  patients' written consent (legal/00-README.md).**
-- ✅ Clinic address received (2026-09-09): Parlament prospekti 76, Bakı AZ1006
-  (GBP: "76 Parliament Ave, Baku 1006"). Lives in `web/lib/site.ts` → `CONTACT`.
-  NAP must stay identical to the Google Business Profile — see
-  `content-drafts/google-business-profile.md` §11.
-- Google Business Profile in progress (owner). Name + category done; description,
-  services, hours, photos, reviews still open — checklist in that same file §12.
-  Waiting on the verified place URL to replace `CONTACT.mapsUrl`, and on the exact
-  lat/lng before adding `geo` to the schema.
-- Before go-live: `ADMIN_PASSWORD` shared-secret auth is **demo-grade** → real accounts;
-  set a secret `STATS_SALT`; the patient export is the whole dataset in one file.
-- Test data still in the local DB (~329 slots, `@kardio.az`/`@example.com` bookings) —
-  offered to clear it for a clean client demo; owner hasn't said yes.
-- Phase 4 before go-live: legal sign-off (telemedicine + data protection) — PROJECT-PLAN §14.9.
-- Draft legal docs (AZ) live in `legal/` — consent, disclaimer, privacy, terms, cookies,
-  booking policy, form checkboxes. All **DRAFT, need lawyer review** (PROJECT-PLAN §15).
+Acceptance criteria and evidence: [PROJECT-STATUS.md](./PROJECT-STATUS.md).
+
+## Skills and assets
+
+- Codex skills: `.agents/skills/` — SEO optimizer plus WordPress migration, Supabase booking, LiveKit, Plesk, transactional email and medical editorial workflows.
+- Original Claude skill: `.claude/skills/seo-post-optimizer/`.
+- Google Drive media was received in July; selected images live in `web/public/images/`; source manifest `web/.drive-manifest.json`.
+- Contact source: `web/lib/site.ts` → `CONTACT`. Address: Parlament prospekti 76, Bakı AZ1006; phone +994 10 382 29 99. Map URL remains an address search; exact schema coordinates are absent.
+- `STATS_SALT` is not referenced by current runtime code; migration 0003 removed the fingerprint table.
+- Old demo-data counts are historical, not current verification. Do not clear data without authorization.

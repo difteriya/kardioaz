@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { AdminPanel } from "@/components/admin-panel";
 
@@ -14,6 +15,7 @@ export default function AdminPage() {
         İdarəetmə
       </h1>
       <div className="mt-10">
+        <nav className="mb-6 flex flex-wrap gap-5 text-teal"><Link href="/admin/ecg">Kardioqrammalar</Link><Link href="/admin/translations">Tərcümələr</Link></nav>
         <AdminPanel />
       </div>
     </div>

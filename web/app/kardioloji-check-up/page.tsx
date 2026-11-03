@@ -1,3 +1,4 @@
+import { localizedMetadata } from "@/lib/localized-metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PulseMark } from "@/components/pulse-mark";
@@ -6,7 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { PHOTOS } from "@/lib/site";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Kardioloji check-up — ürək müayinəsi",
   description:
     "Kardioloji check-up: ürəyin kompleks müayinəsi (EKQ, exokardioqrafiya, təzyiq, lipid profili) və kardioloq şərhi. Ürək xəstəliklərini erkən aşkarlayın — Dr. Kənan Əhmədov.",
@@ -150,3 +151,5 @@ export default function CheckUpPage() {
     </div>
   );
 }
+
+export async function generateMetadata(): Promise<Metadata> { return localizedMetadata(metadata, "/kardioloji-check-up"); }

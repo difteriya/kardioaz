@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kardio LiveKit Consultation"
+  short_description: "Maintain video access and session-only sharing"
+  default_prompt: "Use $kardio-livekit-consultation for the requested kardio.az task."

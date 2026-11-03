@@ -1,0 +1,60 @@
+[
+  {
+    "id": 6182,
+    "slug": "hipertoniya-xesteliyi",
+    "title": "Yüksək qan təzyiqi (hipertoniya): səbəblər və müalicə",
+    "htmlFile": "content-drafts/hipertoniya-2026-10-21.html",
+    "excerpt": "Yüksək qan təzyiqi (hipertoniya): ölçmə hədləri, əlamətlər, səbəblər, diaqnostika, müalicə və təcili yardım tələb edən hallar.",
+    "meta": {
+      "_yoast_wpseo_title": "Yüksək qan təzyiqi (hipertoniya): səbəblər və müalicə",
+      "_yoast_wpseo_metadesc": "Yüksək qan təzyiqi (hipertoniya): ölçmə hədləri, əlamətlər, səbəblər, diaqnostika, müalicə və təcili yardım tələb edən hallar.",
+      "_yoast_wpseo_focuskw": "yüksək qan təzyiqi"
+    },
+    "keywords": [
+      [
+        "yüksək qan təzyiqi",
+        "yuksek qan tezyiqi"
+      ],
+      [
+        "hipertoniya",
+        "hipertoniya"
+      ],
+      [
+        "yüksək təzyiq əlamətləri",
+        "yuksek tezyiq elametleri"
+      ]
+    ],
+    "reviewState": "doctor_review_confirmed_published",
+    "doctorReviewConfirmationDate": "2026-10-21",
+    "publicationVerification": "CMS read-back and live checks passed; see .local/seo-review/2026-10-21/live-verification.json"
+  },
+  {
+    "id": 6706,
+    "slug": "yuksek-qan-tezyiqinin-dermansiz-idare-olunmasinin-10-yolu",
+    "title": "Təzyiqin dərmansız idarəsi: həyat tərzində 10 addım",
+    "htmlFile": "content-drafts/tezyiq-10-yol-2026-10-21.html",
+    "excerpt": "Təzyiqin dərmansız idarəsi üçün 10 addım: duz, qidalanma, hərəkət, çəki, yuxu və ölçmə gündəliyi. Dərman nə zaman lazım olur?",
+    "meta": {
+      "_yoast_wpseo_title": "Təzyiqin dərmansız idarəsi: həyat tərzində 10 addım",
+      "_yoast_wpseo_metadesc": "Təzyiqin dərmansız idarəsi üçün 10 addım: duz, qidalanma, hərəkət, çəki, yuxu və ölçmə gündəliyi. Dərman nə zaman lazım olur?",
+      "_yoast_wpseo_focuskw": "təzyiqin dərmansız idarəsi"
+    },
+    "keywords": [
+      [
+        "təzyiqin dərmansız idarəsi",
+        "tezyiqin dermansiz idaresi"
+      ],
+      [
+        "təzyiqi dərmansız salmaq",
+        "tezyiqi dermansiz salmaq"
+      ],
+      [
+        "təzyiq və həyat tərzi",
+        "tezyiq ve heyat terzi"
+      ]
+    ],
+    "reviewState": "doctor_review_confirmed_published",
+    "doctorReviewConfirmationDate": "2026-10-21",
+    "publicationVerification": "CMS read-back and live checks passed; see .local/seo-review/2026-10-21/live-verification.json"
+  }
+]

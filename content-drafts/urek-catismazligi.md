@@ -6,8 +6,12 @@ titleTag: "Ürək çatışmazlığı: əlamətləri, mərhələləri və müalic
 metaDescription: "Ürək çatışmazlığı nədir, əlamətləri, mərhələləri (NYHA) və müasir müalicəsi — kardioloq Dr. Kənan Əhmədovdan. Nə zaman həkimə müraciət etməli olduğunuzu öyrənin."
 primaryKeyword: "ürək çatışmazlığı / urek catismazligi"
 author: "Dr. Kənan Əhmədov (Kenan Ehmedov)"
-status: DRAFT — needs doctor review before publish
+status: LOCAL DRAFT — corresponding live article exists; doctor approval unverified
+liveUrl: https://kardio.az/xestelikler/urek-catismazligi
+verificationDate: 2026-10-20
 ---
+
+> Redaksiya qeydi (2026-10-20): eyni slug-la canlı məqalə mövcuddur. Bu lokal qaralamanın canlı mətnlə tam eyniliyi və həkim təsdiqi yoxlanmayıb; nəşrə hazır/tibbi baxımdan təsdiqli hesab edilməməlidir. Bu sənəd baxışında tibbi tövsiyələr yenidən qiymətləndirilməyib.
 
 # Ürək çatışmazlığı: əlamətləri, mərhələləri və müalicəsi
 

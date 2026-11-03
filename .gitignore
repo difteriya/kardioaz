@@ -37,5 +37,13 @@ content-drafts/gbp-photos.zip
 service-account*.json
 tools/gsc-mcp/node_modules/
 
+# Local CMS review snapshots (may include unpublished article copy)
+.local/seo-review/
+
 # Local SEO evidence and shared skill cache
 .seo-cache/
+
+web/.next-features-*/
+
+# Local working artifacts and review snapshots
+.local/

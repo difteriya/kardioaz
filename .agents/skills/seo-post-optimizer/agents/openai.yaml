@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kardio SEO Post Optimizer"
+  short_description: "Optimize cardiology articles and Yoast metadata"
+  default_prompt: "Use $seo-post-optimizer for the requested kardio.az task."

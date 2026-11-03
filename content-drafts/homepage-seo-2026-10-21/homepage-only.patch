@@ -1,0 +1,313 @@
+--- a/web/app/page.tsx
++++ b/web/app/page.tsx
+@@ -13,7 +13,7 @@
+ 
+ const HOME_TITLE = "Bakıda kardioloq — Dr. Kənan Əhmədov | ürək həkimi";
+ const HOME_DESCRIPTION =
+-  "Bakıda invaziv kardioloq Dr. Kənan Əhmədov: təhsil və iş təcrübəsi, ürək müayinələri və müalicə. Kabinet qəbulu: +994 10 382 29 99. Onlayn video konsultasiya.";
++  "Bakıda ürək həkimi, invaziv kardioloq Dr. Kənan Əhmədov. Təhsil və iş təcrübəsi, EKQ, exokardioqrafiya, Holter və qəbul məlumatları. Mərkəzi Klinika.";
+ 
+ export const metadata: Metadata = {
+   title: { absolute: HOME_TITLE },
+@@ -60,19 +60,19 @@
+ 
+ const STATS = [
+   { value: "2003", label: "ATU məzunu" },
+-  { value: "2004", label: "təcili yardımda işə başlayıb" },
++  { value: "2004", label: "kardiologiya internaturasını bitirib" },
+   { value: "Vyana", label: "kardiologiya üzrə təlim" },
+ ];
+ 
+ const CREDENTIALS = ["İnvaziv kardioloq", "Mərkəzi Klinika, Bakı", "ATU · 2003", "Vyanada ixtisasartırma"];
+ 
+ const CONDITIONS = [
+-  "Arterial hipertoniya",
+-  "Aritmiya (ritm pozğunluğu)",
+-  "Ürək çatışmazlığı",
+-  "Ürək qapaqlarının xəstəlikləri",
+-  "Ateroskleroz",
+-  "Ürəkdöyünmə və taxikardiya",
++  { title: "Arterial hipertoniya", href: "/xestelikler/hipertoniya-xesteliyi" },
++  { title: "Aritmiya (ritm pozğunluğu)", href: "/xestelikler/aritmiya" },
++  { title: "Ürək çatışmazlığı", href: "/xestelikler/urek-catismazligi" },
++  { title: "Ürək qapaqlarının xəstəlikləri", href: "/xidmetler#mualice" },
++  { title: "Ateroskleroz", href: "/xestelikler/ateroskleroz" },
++  { title: "Yüksək xolesterol", href: "/xestelikler/yuksek-xolesterol" },
+ ];
+ 
+ const STEPS = [
+@@ -175,7 +175,7 @@
+ 
+   return (
+     <>
+-      <JsonLd data={[physicianSchema(), organizationSchema(), websiteSchema(), homepageSchema(), faqSchema(FAQ)]} />
++      <JsonLd data={[physicianSchema(), organizationSchema(), websiteSchema(), homepageSchema({ title: HOME_TITLE, description: HOME_DESCRIPTION }), faqSchema(FAQ)]} />
+ 
+       {/* ---------------- Hero ---------------- */}
+       <section className="relative flex min-h-[calc(100svh-73px)] flex-col overflow-hidden">
+@@ -185,7 +185,7 @@
+           <div className="flex flex-col justify-center">
+             <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
+               <span className="eyebrow eyebrow-tick block font-normal tracking-[0.13em]">
+-                Bakıda kardioloq · ürək həkimi
++                Bakıda ürək həkimi · kardioloq
+               </span>
+               <span className="mt-4 block">
+                 Dr. Kənan
+@@ -195,10 +195,14 @@
+             </h1>
+             <PulseMark loop className="mt-5 h-6 w-64 text-pulse" strokeWidth={2.5} />
+             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
+-              Mərkəzi Klinikada ürək-damar xəstəliklərinin diaqnostikası və
+-              müalicəsi. Kabinet qəbulu Bakıda, video konsultasiya isə
++              İnvaziv kardioloq Dr. Kənan Əhmədov — Mərkəzi Klinikada
++              ürək-damar xəstəliklərinin diaqnostikası və müalicəsi.
++              Kabinet qəbulu Bakıda, video konsultasiya isə
+               Azərbaycanın digər şəhər və rayonlarından da mümkündür.
+             </p>
++            <a href="#tecrube-ve-qebul" className="mt-4 w-fit text-sm font-medium text-teal underline decoration-teal/30 underline-offset-4 hover:text-teal-deep">
++              Həkimin təcrübəsi və qəbul məlumatları →
++            </a>
+             <div className="mt-7 flex flex-wrap items-center gap-3">
+               <a href={CONTACT.phoneHref} className="rounded-xl bg-teal px-6 py-3 font-medium text-porcelain shadow-soft transition-all hover:bg-teal-deep hover:shadow-soft-lg">
+                 Kabinet qəbuluna yazıl
+@@ -252,6 +256,95 @@
+         </div>
+       </section>
+ 
++      {/* ---------------- Physician and appointment details ---------------- */}
++      <section id="tecrube-ve-qebul" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
++        <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start">
++          <div>
++            <p className="eyebrow eyebrow-tick">Bakıda kardioloq</p>
++            <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
++              Həkimin təhsili, iş təcrübəsi və qəbulu
++            </h2>
++            <div className="mt-6 space-y-4 leading-relaxed text-ink-soft">
++              <p>
++                {DOCTOR.name} Azərbaycan Tibb Universitetini 2003-cü ildə bitirib,
++                2003–2004-cü illərdə Elmi-Tədqiqat Kardiologiya İnstitutunda
++                internatura keçib. İntensiv terapiya və kardiologiya üzrə iş
++                təcrübəsinə malikdir, Mərkəzi Klinikada kardioloq kimi çalışır.
++                <Link href="/haqqimda" className="ml-1 text-teal hover:text-teal-deep">Təhsil və iş tarixçəsi ilə tanış olun.</Link>
++              </p>
++              <p>
++                Məzuniyyət, internatura və Vyanada kardiologiya və intensiv terapiya
++                üzrə ixtisaslaşma məlumatları
++                {" "}<a href="https://merkeziklinika.az/doctors/dr-kenan-ehmedov-375" className="text-teal hover:text-teal-deep">Mərkəzi Klinikanın rəsmi həkim profilində</a> də göstərilir.
++              </p>
++              <p>
++                Qəbulda şikayətləriniz və risk faktorlarınız dəyərləndirilir, zərurət
++                olduqda EKQ, exokardioqrafiya, Holter monitorinqi və ya tredmil stress
++                test təyin olunur. Nəticələr bir yerdə şərh edilir və sizinlə anlaşılan
++                dildə fərdi müalicə planı müzakirə olunur.
++                <Link href="/xidmetler#diaqnostika" className="ml-1 text-teal hover:text-teal-deep">Diaqnostika imkanları</Link>
++                {" "}və <Link href="/kardioloji-check-up" className="text-teal hover:text-teal-deep">kardioloji check-up</Link> haqqında ətraflı oxuyun.
++              </p>
++              <p>
++                Bakıdan kənarda yaşayırsınızsa və ya təkrar baxışa ehtiyacınız varsa,
++                onlayn video konsultasiya seçimi var: analizlərinizi birlikdə nəzərdən
++                keçirir, təyin olunmuş müalicəyə ikinci rəy alırsınız.
++              </p>
++            </div>
++            <div className="mt-7 flex flex-wrap items-center gap-3">
++              <BookingButton className="rounded-xl bg-teal px-6 py-3 font-medium text-porcelain shadow-soft transition-all hover:bg-teal-deep hover:shadow-soft-lg" />
++              <a
++                href={CONTACT.phoneHref}
++                className="rounded-xl border border-mist bg-porcelain/70 px-6 py-3 font-medium text-ink transition-colors hover:border-teal hover:text-teal"
++              >
++                {CONTACT.phone}
++              </a>
++            </div>
++          </div>
++
++          <div className="card p-8">
++            <h3 className="font-display text-lg font-semibold text-ink">Qısa məlumat</h3>
++            <dl className="mt-5 space-y-4 text-sm">
++              <div>
++                <dt className="eyebrow text-ink-soft">Həkim</dt>
++                <dd className="mt-1 text-ink">
++                  {DOCTOR.name} — {DOCTOR.title}
++                </dd>
++              </div>
++              <div>
++                <dt className="eyebrow text-ink-soft">İxtisas</dt>
++                <dd className="mt-1 text-ink">Kardiologiya, ürək-damar xəstəlikləri</dd>
++              </div>
++              <div>
++                <dt className="eyebrow text-ink-soft">Kabinet qəbulu</dt>
++                <dd className="mt-1 text-ink">Mərkəzi Klinika · {CONTACT.address}</dd>
++              </div>
++              <div>
++                <dt className="eyebrow text-ink-soft">Qəbul vaxtı və qiyməti</dt>
++                <dd className="mt-1 text-ink">Kabinet qəbulunu telefonla əvvəlcədən dəqiqləşdirin.</dd>
++              </div>
++              <div>
++                <dt className="eyebrow text-ink-soft">Randevu</dt>
++                <dd className="mt-1 text-ink">
++                  <a href={CONTACT.phoneHref} className="text-teal hover:text-teal-deep">
++                    {CONTACT.phone}
++                  </a>{" "}
++                  · {" "}
++                  <Link href={SITE.bookingUrl} className="text-teal hover:text-teal-deep">
++                    video konsultasiya üçün vaxt seçin
++                  </Link>
++                </dd>
++              </div>
++            </dl>
++            <Link href="/elaqe" className="mt-5 inline-block text-sm text-teal hover:text-teal-deep">Ünvan və əlaqə məlumatları →</Link>
++            <p className="mt-6 border-t border-mist pt-5 text-xs leading-relaxed text-ink-soft">
++              Təcili hallarda — kəskin döş ağrısı, güclü təngnəfəslik, huşitirmə —
++              gözləmədən <strong className="text-ink">103</strong> nömrəsinə zəng edin.
++            </p>
++          </div>
++        </div>
++      </section>
++
+       {/* ---------------- Services ---------------- */}
+       <section className="mx-auto max-w-6xl px-5 pt-24">
+         <SectionHead eyebrow="Xidmətlər" title="Ürək sağlamlığınız üçün tam qayğı" cta={{ label: "Hamısına bax", href: "/xidmetler" }} />
+@@ -283,90 +376,6 @@
+         </div>
+       </section>
+ 
+-      {/* ---------------- Physician and appointment details ---------------- */}
+-      <section className="mx-auto max-w-6xl px-5 pt-24">
+-        <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start">
+-          <div>
+-            <p className="eyebrow eyebrow-tick">Bakıda kardioloq</p>
+-            <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+-              Ürək həkimi axtarırsınız?
+-            </h2>
+-            <div className="mt-6 space-y-4 leading-relaxed text-ink-soft">
+-              <p>
+-                {DOCTOR.name} Azərbaycan Tibb Universitetini 2003-cü ildə bitirib,
+-                2003–2004-cü illərdə Elmi-Tədqiqat Kardiologiya İnstitutunda
+-                internatura keçib. İntensiv terapiya və kardiologiya üzrə iş
+-                təcrübəsinə malikdir, Mərkəzi Klinikada kardioloq kimi çalışır.
+-                <Link href="/haqqimda" className="ml-1 text-teal hover:text-teal-deep">Təhsil və iş tarixçəsi ilə tanış olun.</Link>
+-              </p>
+-              <p>
+-                Qəbulda şikayətləriniz və risk faktorlarınız dəyərləndirilir, zərurət
+-                olduqda EKQ, exokardioqrafiya, Holter monitorinqi və ya tredmil stress
+-                test təyin olunur. Nəticələr bir yerdə şərh edilir və sizinlə anlaşılan
+-                dildə fərdi müalicə planı müzakirə olunur.
+-                <Link href="/xidmetler#diaqnostika" className="ml-1 text-teal hover:text-teal-deep">Diaqnostika imkanları</Link>
+-                {" "}və <Link href="/kardioloji-check-up" className="text-teal hover:text-teal-deep">kardioloji check-up</Link> haqqında ətraflı oxuyun.
+-              </p>
+-              <p>
+-                Bakıdan kənarda yaşayırsınızsa və ya təkrar baxışa ehtiyacınız varsa,
+-                onlayn video konsultasiya seçimi var: analizlərinizi birlikdə nəzərdən
+-                keçirir, təyin olunmuş müalicəyə ikinci rəy alırsınız.
+-              </p>
+-            </div>
+-            <div className="mt-7 flex flex-wrap items-center gap-3">
+-              <BookingButton className="rounded-xl bg-teal px-6 py-3 font-medium text-porcelain shadow-soft transition-all hover:bg-teal-deep hover:shadow-soft-lg" />
+-              <a
+-                href={CONTACT.phoneHref}
+-                className="rounded-xl border border-mist bg-porcelain/70 px-6 py-3 font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+-              >
+-                {CONTACT.phone}
+-              </a>
+-            </div>
+-          </div>
+-
+-          <div className="card p-8">
+-            <h3 className="font-display text-lg font-semibold text-ink">Qısa məlumat</h3>
+-            <dl className="mt-5 space-y-4 text-sm">
+-              <div>
+-                <dt className="eyebrow text-ink-soft">Həkim</dt>
+-                <dd className="mt-1 text-ink">
+-                  {DOCTOR.name} — {DOCTOR.title}
+-                </dd>
+-              </div>
+-              <div>
+-                <dt className="eyebrow text-ink-soft">İxtisas</dt>
+-                <dd className="mt-1 text-ink">Kardiologiya, ürək-damar xəstəlikləri</dd>
+-              </div>
+-              <div>
+-                <dt className="eyebrow text-ink-soft">Kabinet qəbulu</dt>
+-                <dd className="mt-1 text-ink">Mərkəzi Klinika · {CONTACT.address}</dd>
+-              </div>
+-              <div>
+-                <dt className="eyebrow text-ink-soft">Qəbul vaxtı və qiyməti</dt>
+-                <dd className="mt-1 text-ink">Kabinet qəbulunu telefonla əvvəlcədən dəqiqləşdirin.</dd>
+-              </div>
+-              <div>
+-                <dt className="eyebrow text-ink-soft">Randevu</dt>
+-                <dd className="mt-1 text-ink">
+-                  <a href={CONTACT.phoneHref} className="text-teal hover:text-teal-deep">
+-                    {CONTACT.phone}
+-                  </a>{" "}
+-                  · {" "}
+-                  <Link href={SITE.bookingUrl} className="text-teal hover:text-teal-deep">
+-                    video konsultasiya üçün vaxt seçin
+-                  </Link>
+-                </dd>
+-              </div>
+-            </dl>
+-            <Link href="/elaqe" className="mt-5 inline-block text-sm text-teal hover:text-teal-deep">Ünvan və əlaqə məlumatları →</Link>
+-            <p className="mt-6 border-t border-mist pt-5 text-xs leading-relaxed text-ink-soft">
+-              Təcili hallarda — kəskin döş ağrısı, güclü təngnəfəslik, huşitirmə —
+-              gözləmədən <strong className="text-ink">103</strong> nömrəsinə zəng edin.
+-            </p>
+-          </div>
+-        </div>
+-      </section>
+-
+       {/* ---------------- Video consultation callout ---------------- */}
+       <section className="mx-auto max-w-6xl px-5 pt-24">
+         <ConsultationCallout />
+@@ -374,7 +383,7 @@
+ 
+       {/* ---------------- Müayinələr ---------------- */}
+       <section className="mx-auto max-w-6xl px-5 pt-24">
+-        <SectionHead eyebrow="Müayinələr" title="Diaqnostika və müayinələr" cta={{ label: "Müayinə imkanları", href: "/xidmetler#diaqnostika" }} />
++        <SectionHead eyebrow="Müayinələr" title="Kardioloq qəbulu və ürək müayinələri" cta={{ label: "Müayinə imkanları", href: "/xidmetler#diaqnostika" }} />
+         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+           {EXAMINATIONS.map((e) => (
+             <div key={e.title} className="card flex flex-col gap-2.5 p-6">
+@@ -409,7 +418,7 @@
+           <div>
+             <p className="eyebrow eyebrow-tick">Müalicə sahələri</p>
+             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+-              Hansı halların müalicəsi ilə məşğul oluruq
++              Ürək həkiminin müalicə sahələri
+             </h2>
+             <p className="mt-4 text-ink-soft">
+               Ürək-damar xəstəliklərinin geniş spektri üzrə diaqnostika və fərdi müalicə.
+@@ -420,9 +429,12 @@
+           </div>
+           <ul className="grid gap-3 sm:grid-cols-2">
+             {CONDITIONS.map((c) => (
+-              <li key={c} className="card flex items-center gap-3 px-5 py-4 text-ink">
+-                <PulseMark className="h-2 w-7 shrink-0 text-pulse/70" />
+-                <span className="text-sm font-medium">{c}</span>
++              <li key={c.title}>
++                <Link href={c.href} className="card card-hover flex h-full items-center gap-3 px-5 py-4 text-ink hover:text-teal">
++                  <PulseMark className="h-2 w-7 shrink-0 text-pulse/70" />
++                  <span className="text-sm font-medium">{c.title}</span>
++                  <span aria-hidden="true" className="ml-auto text-teal">→</span>
++                </Link>
+               </li>
+             ))}
+           </ul>
+--- a/web/lib/schema.ts
++++ b/web/lib/schema.ts
+@@ -87,13 +87,14 @@
+ }
+ 
+ /** Homepage identity, without implying a clinical review or inventing a date. */
+-export function homepageSchema() {
++export function homepageSchema(metadata: { title: string; description: string }) {
+   return {
+     "@context": "https://schema.org",
+     "@type": "MedicalWebPage",
+     "@id": `${SITE.url}/#webpage`,
+     url: `${SITE.url}/`,
+-    name: `Bakıda kardioloq — ${DOCTOR.name} | ürək həkimi`,
++    name: metadata.title,
++    description: metadata.description,
+     inLanguage: "az",
+     isPartOf: { "@id": `${SITE.url}/#website` },
+     about: { "@id": `${SITE.url}/#physician` },

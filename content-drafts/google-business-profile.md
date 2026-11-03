@@ -1,6 +1,6 @@
 # Google Business Profile — Dr. Kənan Əhmədov (kardio.az)
 
-Hazır mətnlər. Kopyala-yapışdır üçün. Hədəf açar sözlər: **kardioloq, Bakıda
+**Status yoxlaması: 2026-10-20.** Sayt və /randevu canlıdır; profilin idarə paneli və təsdiq vəziyyəti bu baxışda yoxlanmayıb. Aşağıdakılar profil üçün hazırlanmış mətnlərdir; iş saatları, xidmətlər və peşə məlumatlarını sahib təsdiqləməlidir. Hədəf açar sözlər: **kardioloq, Bakıda
 kardioloq, yaxşı kardioloq, ən yaxşı kardioloq, ürək həkimi, Bakıda ürək həkimi**
 (+ ASCII variantları: *kardioloq, bakida kardioloq, urek hekimi, yaxsi kardioloq*).
 
@@ -129,8 +129,9 @@ Faylların adları da SEO-dur: yükləməzdən əvvəl adlandırın —
 
 ## 8. Q&A (Suallar və cavablar)
 
-GBP-də sualı özünüz yazıb özünüz cavablaya bilərsiniz — bu qanunidir və
-axtarışda əlavə mətn deməkdir. Sayt üzərində eyni suallar FAQ schema kimi də var.
+Bu suallar profil/sayt üçün hazırlanmış mətn nümunələridir. Profilin cari Q&A imkanlarını
+və tətbiq olunan platforma qaydalarını istifadə zamanı yoxlayın. Saytda FAQ məzmunu və
+schema var; bu, axtarışda əlavə görünüşə zəmanət vermir.
 
 1. **S:** Bakıda kardioloq qəbuluna necə yazılmaq olar?
    **C:** Randevunu kardio.az saytından onlayn seçə və ya +994 10 382 29 99 nömrəsinə zəng edə bilərsiniz.
@@ -164,8 +165,8 @@ Mövzular saytdakı bloq yazılarından götürülür:
 
 ## 10. Rəylər (ən vacib lokal reytinq amili)
 
-"Ən yaxşı kardioloq" sorğusunda Google **rəy sayı + orta bal + rəy mətnindəki
-sözlər** üzrə seçir. Qəbuldan sonra xəstəyə göndəriləcək mətn:
+Rəylər potensial pasiyentlərə seçimdə kömək edir. Yalnız rəy sayı, orta bal və ya
+mətndəki sözlər əsasında konkret axtarış mövqeyi vəd edilmir. Qəbuldan sonra xəstəyə göndəriləcək mətn:
 
 ```
 Salam! Qəbuldan məmnun qaldınızsa, Google-da qısa rəy yazmağınız
@@ -177,7 +178,7 @@ Rəy linki: GBP → "Ask for reviews" → `g.page/r/...`
 
 ⚠️ Rəy müqabilində endirim/hədiyyə **təklif etməyin** — Google qadağan edir.
 ⚠️ Rəyləri toplu şəkildə eyni IP-dən yazdırmayın.
-Hər rəyə 24 saat ərzində cavab yazın — cavab verilən profillər daha yaxşı reytinq alır.
+Mümkün olduqda rəylərə vaxtında cavab verin; cavab sürətindən konkret reytinq artımı vəd edilmir.
 
 ---
 
@@ -210,7 +211,8 @@ Instagram biznes profili, `tabib.az` / `saglamliq.az` tipli yerli həkim kataloq
 
 ## 12. Nə qalıb — sıra ilə
 
-Ad ✅ və kateqoriya ✅ hazırdır. Qalanları təsir gücünə görə sıralanıb.
+Əvvəlki sahib məlumatına görə ad və kateqoriya hazırlanmışdı. Cari profilin təsdiqi,
+parametrləri və tamamlanma vəziyyəti yenidən sahib tərəfindən yoxlanmalıdır.
 
 ### Bu həftə (ən böyük təsir)
 
@@ -237,18 +239,19 @@ Ad ✅ və kateqoriya ✅ hazırdır. Qalanları təsir gücünə görə sırala
 
 ### Sayt tərəfində qalanlar (mən edəcəyəm)
 
-11. **Sayt hələ yayımlanmayıb.** Bütün bu SEO işi lokaldadır — Phase 3 (miqrasiya
-    və launch) hələ baş tutmayıb. GBP linki işləyən sayta getməlidir; bu, sıradakı
-    ən vacib addımdır.
-12. **Google Search Console** — domen təsdiqi, sitemap göndərilməsi. Launch-dan
-    dərhal sonra.
+11. **Sayt artıq canlıdır.** Ana səhifə, /randevu, CMS və 64 URL-lik sitemap 2026-10-20-də
+    yoxlanıb. Randevu xidmətinin tam istehsal hazırlığı ayrıca P0 işlərindən asılıdır.
+12. **Google Search Console girişi işləyir.** Cari HTTPS /sitemap.xml təqdim edilmiş
+    siyahıda yoxdur; yeddi tarixi giriş var. Növbəti icazəli mərhələdə sitemap və indekslənmə yoxlanmalıdır.
 13. **Xəritə (embed) `/elaqe` səhifəsində** — GBP təsdiqlənəndən sonra əlavə edim.
 14. **`geo` koordinatları schema-ya** — GBP-dən dəqiq enlik/uzunluq götürüb
     `PostalAddress`-in yanına yazacağam. Təxmin etmirəm, dəqiq rəqəm lazımdır.
-15. **Ayrıca "Bakıda kardioloq" landing səhifəsi** — ana səhifə brend sorğularını,
-    ayrıca səhifə isə lokal sorğunu tutur. Tövsiyə edirəm, amma launch-dan sonra.
-16. **Phase 0.5 — açar söz xəritəsi.** Search Console 12 aylıq "Queries" ixracı
-    lazımdır (PROJECT-PLAN §11.1). Launch-dan sonra data yığılan kimi.
+15. **Lokal səhifə qərarı** — ana səhifə artıq “Bakıda kardioloq” niyyətini hədəfləyir.
+    Eyni niyyətə ikinci səhifə açmazdan əvvəl query/page xəritəsini yoxlayın; əlavə səhifə ayrıca ehtiyacla əsaslandırılmalıdır.
+16. **Phase 0.5 — açar söz xəritəsi.** GSC API-dən uyğun tarixi query/page datası
+    götürülə bilər; məcburi CSV ixracı gözlənilmir. Xəritə 49 cari məqalə əsasında qurulmalıdır.
+
+Ümumi icra sırası və yoxlama sərhədləri: [PROJECT-STATUS.md](../PROJECT-STATUS.md).
 
 ### Etməyin
 

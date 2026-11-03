@@ -87,13 +87,14 @@ export function physicianSchema() {
 }
 
 /** Homepage identity, without implying a clinical review or inventing a date. */
-export function homepageSchema() {
+export function homepageSchema(metadata: { title: string; description: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
     "@id": `${SITE.url}/#webpage`,
     url: `${SITE.url}/`,
-    name: `Bakıda kardioloq — ${DOCTOR.name} | ürək həkimi`,
+    name: metadata.title,
+    description: metadata.description,
     inLanguage: "az",
     isPartOf: { "@id": `${SITE.url}/#website` },
     about: { "@id": `${SITE.url}/#physician` },

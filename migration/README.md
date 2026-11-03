@@ -1,93 +1,54 @@
-# Migration artifacts (Phase 3)
+# WordPress migration and URL compatibility
 
-Fresh-install migration of kardio.az blog content. **Owner decisions (2026-07-17):**
+> Verified 2026-10-20 against code and public HTTP responses. Current evidence and priorities: [PROJECT-STATUS.md](../PROJECT-STATUS.md).
 
-- **Fresh WordPress** on `cms.kardio.az` — not an SQL copy of the old install
-  (old site carries Elementor + `medilink` theme + plugin bloat not needed headless).
-- From the old site, carry over **only posts + post images**. Categories recreated by hand.
-  Yoast reinstalled and rewritten from scratch (old meta was not good enough to keep).
-- **Slugs → clean ASCII-folded**, with 301 redirects from the old percent-encoded URLs.
+## Current state
 
-## `301-redirects.json`
+The clean WordPress CMS at `cms.kardio.az` and the Next.js site are already live. Do not repeat the initial import or cut-over as unfinished work.
 
-Old → new URL map, generated from the live REST API using the site's own `slugify()`
-(`web/lib/site.ts`). **23 redirects** (the AZ-slug posts); the other 15 posts are already
-ASCII and need none. **0 slug collisions** — every old slug maps to a unique new one, verified
-at generation time.
+- Public REST returns **49 published posts**, versus the historical pre-migration inventory of 38.
+- Current category IDs remain blog=2, hekimler-ucun=3, xestelikler=4. WordPress category memberships are 26/17/8; the frontend's first-category canonical rule produces 26/17/6.
+- All 49 canonical post URLs are included in the live 64-URL sitemap and returned 200.
+- This does not establish byte-for-byte parity with the old source: a historical export must be compared before claiming a complete migration audit.
+- The frontend reads **REST**, with Yoast metadata in `yoast_head_json`; WPGraphQL is not its active transport.
+- Image fallback in `web/lib/content/wordpress.ts`: Yoast og:image → embedded featured media → first inline image. An absent Yoast image is not automatically a missing frontend image.
 
-Only the slug changes; the category prefix (`/blog/`, `/hekimler-ucun/`, `/xestelikler/`) is
-preserved, matching the existing WordPress permalink structure.
+## Active redirects
 
-### ⚠️ Do NOT wire these into `next.config.ts` yet
+**Runtime source: `web/proxy.ts` + `web/lib/redirect-map.json` (29 exact entries).** All 29 source URLs were checked and returned **308** to the expected current route. The proxy additionally handles old `/en` and `/de` prefixes, AZ ASCII folding and archive paths.
 
-The redirects point at the *new* ASCII slugs, which do not exist in content until the fresh
-WordPress is populated. Adding them now would 404 the local site (content still lives at the
-old slugs). Wire them only after the fresh WP with ASCII slugs is up and `WORDPRESS_API_URL`
-points at `cms.kardio.az`.
+The original `migration/301-redirects.json` and `web/lib/redirects-301.json` each contain historical 23-entry artifacts. Their names do not describe the current runtime status code. Do not wire them into `next.config.ts` or create a second redirect system.
 
-## `wp-headless-guard.php` — CMS-only lockdown
+The observed legacy `/de/hekimler-ucun/aorta-size/` first loses its trailing slash, then redirects to `/hekimler-ucun/aorta-size`. Consider consolidating this chain after checking existing URL compatibility. No redirect change was made in this review.
 
-Drop-in must-use plugin so `cms.kardio.az` behaves as a pure backend:
+For new slug changes, preserve category prefixes; check collisions, destination existence, Unicode/percent-encoded source paths, loops and chains. Validate the destination against the live sitemap. Keep intentional English/German article content.
 
-- Visiting `cms.kardio.az/` → the **admin login** (dashboard once logged in).
-- Any front-end URL (post/page/category) → **301 to the same path on `kardio.az`**;
-  "View Post" / "Visit Site" links in the admin already point at the live site.
-- **REST (`/wp-json`) and GraphQL stay open** — the Next.js front-end depends on them.
-  This exclusion is the critical part: if it breaks, the live site goes blank.
-- **Fully de-indexed:** serves `robots.txt` = `Disallow: /` for the whole CMS, and sends
-  `X-Robots-Tag: noindex, nofollow, noarchive` on every response. Two layers on top of the
-  301s, so cms.kardio.az can never appear in Google.
+## CMS guard
 
-Install: `wp-content/mu-plugins/wp-headless-guard.php` on cms.kardio.az (auto-loads).
-⚠️ Untested until the server exists — run the verify checklist at the bottom of the file
-before repointing `WORDPRESS_API_URL`. Needs CMS permalinks set to `/%category%/%postname%/`.
+`wp-headless-guard.php` is the repository implementation of the CMS-only guard:
 
-## ⭐ WordPress REST write access (needed for the whole SEO phase)
+- CMS root → WordPress login (observed).
+- CMS frontend article → corresponding main-site path with 301 (observed sample).
+- CMS `robots.txt` → Disallow all with noindex/nofollow/noarchive header (observed).
+- REST posts endpoint → 200 JSON with noindex header (observed).
+- GraphQL exception exists in the plugin; deployed GraphQL behavior was not tested and is not required by the current REST adapter.
 
-The Plesk server **strips the `Authorization` header** before it reaches PHP, so standard
-Application Password auth over REST fails (every request looks anonymous). Fixed with a
-must-use plugin — this is the foundation for all future automated WordPress writes
-(post optimization, new articles, Yoast meta, bulk edits).
+These controls discourage CMS indexation; they do not prove Google has removed every historical CMS URL. Use URL Inspection for that claim.
 
-- **Plugin:** `wp-rest-auth-fix.php` → `wp-content/mu-plugins/` on cms.kardio.az. It reads
-  Basic credentials from a custom **`X-WP-Auth`** header (which the server does NOT strip) and
-  re-injects them into PHP's auth globals.
-- **API clients send:** `X-WP-Auth: Basic base64(username:application_password)` — NOT the
-  standard `Authorization` header.
-- **Credentials (in `web/.env.local`):** `WP_MIGRATE_USER` = the WordPress **login** (e.g.
-  `difteriya`, user #1) — NOT the app-password's name — and `WP_MIGRATE_APP_PASSWORD` = the
-  Application Password. Revoke the app password when automation is done for a while.
-- Verified 2026-07-26: read + write both work (created/deleted a category, uploaded media,
-  set featured images).
+## REST writes and automation
 
-## Content notes (post-import)
+Plesk's historical Authorization-header issue is handled by `wp-rest-auth-fix.php`, using `X-WP-Auth: Basic …` over HTTPS. Historical write verification was on 2026-07-26; this review performed no remote writes.
 
-- **Featured images:** the WXR import left `_thumbnail_id` dangling (off-by-one) on every
-  post, and Yoast never populated og:image. The frontend resolves the image as
-  og:image → `_embed` featured media → first inline image (`lib/content/wordpress.ts`). The
-  6 text-only / broken-image posts were repaired via the API (uploaded + set featured).
-- **Category IDs on the fresh install:** blog=2, hekimler-ucun=3, xestelikler=4 (were
-  27/26/61). Wired into `wordpress.ts`.
-- **Dual-category posts:** `vasculitis` and `managing-hypertension-in-pregnancy…` are tagged
-  `[hekimler-ucun, xestelikler]`; their canonical (first) category is hekimler-ucun, so they
-  live there. If they should be under xestelikler instead, reorder their categories in WP
-  (or via API) so xestelikler is first.
+Existing migration/content scripts can mutate the CMS. Inspect their targets, environment loading and publishing defaults before use. Credentials are outside committed source; never print them. Do not repeat an import without reconciling destination IDs and taking an export.
 
-## Phase-3 migration order (must not delete old site early)
+`wp-revalidate-hook.php` **already exists** and sends a nonblocking notification on post publish/edit/unpublish transitions. Its secret placeholder must be configured on the server. The receiver `web/app/api/revalidate/route.ts` exists. Plugin deployment, matching secrets and successful end-to-end delivery remain unverified; do not describe the sender as unwritten.
 
-1. Old WP → **Tools ▸ Export ▸ All content** (WXR). Also export media.
-2. Fresh WordPress on `cms.kardio.az` — install **only Yoast + WPGraphQL** (no Elementor).
-3. Recreate the 3 categories; import posts; set featured images.
-   - ⚠️ Frontend reads the post image from **Yoast `og:image`**, not native featured_media —
-     Yoast auto-fills og:image from the featured image, so keep Yoast active and set each
-     post's Featured Image.
-4. Convert slugs to the ASCII forms in `301-redirects.json` (or bulk-edit before import).
-5. **Update `web/lib/content/wordpress.ts`** — the fresh install assigns NEW category IDs;
-   the hardcoded `27/26/61` map will be wrong. (Better: refactor to resolve category by slug
-   so it never breaks on reinstall.)
-6. Point `WORDPRESS_API_URL` at `cms.kardio.az`; run the old-vs-new compare script; confirm
-   all 38 posts, slugs, categories and images match.
-7. Wire `301-redirects.json` into `next.config.ts`.
-8. Deploy Next.js to `kardio.az`.
-9. **Only now** retire the old front-end. The WordPress install is never deleted — it lives on
-   at `cms.kardio.az` as the content source.
+## Further migration verification
+
+1. Compare a historical WXR/export with current content if full source parity is required.
+2. Check all referenced media, alt text, metadata and internal links; the HTTP page pass alone does not prove media/content quality.
+3. Replace hardcoded category IDs with slug-based discovery if reinstall resilience is needed.
+4. Add pagination before published post count exceeds the adapter's `per_page=100` limit.
+5. Retire old installations only after explicit authorization, verified parity and a usable backup.
+
+The original 2026-07-17 owner decisions remain: clean CMS, only posts and used media, no Elementor/theme bloat, ASCII slugs, preserved category paths.

@@ -1,15 +1,15 @@
+import { localizedMetadata } from "@/lib/localized-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { PulseMark } from "@/components/pulse-mark";
-import { VideoIcon } from "@/components/video-icon";
 import { BookingButton } from "@/components/booking-button";
 import { ConsultationCallout } from "@/components/consultation-callout";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema } from "@/lib/schema";
-import { SITE, CONTACT, PHOTOS } from "@/lib/site";
+import { CONTACT, PHOTOS } from "@/lib/site";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Kardioloji xidmətlər",
   description:
     "Kardioloji xidmətlər: ürək diaqnostikası (EKQ, exokardioqrafiya, Holter, MRT), xəstəliklərin müalicəsi, invaziv kardiologiya (TAVİ, EVAR), onlayn konsultasiya və müayinələr.",
@@ -227,3 +227,5 @@ export default function ServicesPage() {
     </div>
   );
 }
+
+export async function generateMetadata(): Promise<Metadata> { return localizedMetadata(metadata, "/xidmetler"); }

@@ -5,10 +5,11 @@
 ## 1. Randevunun yaradılması
 
 - Həkim əvvəlcədən boş vaxtları (**30 dəqiqəlik slotlar**) açır.
-- Pasiyent boş slotu seçir və e-poçt ünvanını təqdim edir.
+- Pasiyent boş slotu seçir, ad/soyad, mobil nömrə və e-poçt təqdim edir, üç məcburi razılıq mətnini qəbul edir.
 - Slot seçildikdə e-poçtunuza **təsdiq linki** göndərilir.
 - Linkə keçib təsdiq etdikdən sonra randevu sizin adınıza **broniya** olunur.
-- Təsdiq **~15 dəqiqə** ərzində edilməzsə, slot avtomatik azad olur.
+- Təsdiq **~15 dəqiqə** ərzində edilməzsə, slot cleanup işi ilə azad edilir.
+  Texniki qeyd: istehsalda scheduler-in etibarlı işləməsi yoxlanmalıdır.
 
 ## 2. Vaxtlar
 
@@ -23,8 +24,8 @@
 
 ## 4. Vaxtın dəyişdirilməsi (reschedule)
 
-Mövcud randevunu ləğv edib başqa boş slota keçirə bilərsiniz. Dəyişdirmə mümkün boş vaxtların
-mövcudluğundan asılıdır.
+Mövcud randevunu ləğv edib başqa boş slota yenidən yazıla bilərsiniz. Ayrı vaxt dəyişmə
+endpoint-i və ya tokeni hazır deyil. Yeni randevu mümkün boş vaxtların mövcudluğundan asılıdır.
 
 ## 5. Gecikmə və iştirakçının qoşulmaması (no-show)
 

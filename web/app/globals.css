@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+.tool-input { display: block; width: 100%; margin-top: .4rem; border: 1px solid var(--mist); border-radius: .65rem; padding: .7rem; background: var(--porcelain); color: var(--ink); min-width: 0; }
+.tool-input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.tool-button { border-radius: .7rem; background: var(--teal); color: white; padding: .85rem 1rem; font-weight: 600; cursor: pointer; }
+.tool-button:disabled { cursor: not-allowed; }
+
 /* ------------------------------------------------------------------ *
  * kardio.az — design system  ("measured rhythm")
  * Palette: warm porcelain · clinical teal · pulse crimson · slate ink

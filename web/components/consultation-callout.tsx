@@ -1,3 +1,6 @@
+"use client";
+import { useLocale } from "./locale-context";
+import { localizeTree } from "@/lib/i18n-tree";
 import Link from "next/link";
 import { VideoIcon } from "./video-icon";
 import { SITE } from "@/lib/site";
@@ -7,7 +10,8 @@ import { SITE } from "@/lib/site";
  * video visit. Shared by the Services and home pages.
  */
 export function ConsultationCallout({ className = "" }: { className?: string }) {
-  return (
+  const { locale, messages } = useLocale();
+  return localizeTree(
     <div
       className={`flex flex-col gap-5 overflow-hidden rounded-2xl border border-teal/30 bg-teal/[0.06] p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8 ${className}`}
     >
@@ -32,5 +36,5 @@ export function ConsultationCallout({ className = "" }: { className?: string }) 
         Video konsultasiyaya yazıl
       </Link>
     </div>
-  );
+  , messages, locale);
 }

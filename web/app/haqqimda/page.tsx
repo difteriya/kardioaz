@@ -1,3 +1,4 @@
+import { localizedMetadata } from "@/lib/localized-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,9 +6,9 @@ import { PulseMark } from "@/components/pulse-mark";
 import { BookingButton } from "@/components/booking-button";
 import { JsonLd } from "@/components/json-ld";
 import { physicianSchema, breadcrumbSchema } from "@/lib/schema";
-import { DOCTOR, SITE, PHOTOS } from "@/lib/site";
+import { DOCTOR, PHOTOS } from "@/lib/site";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Kardioloq Dr. Kənan Əhmədov haqqında",
   description: `${DOCTOR.name} (${DOCTOR.nameAscii}) — invaziv kardioloq. 2003-cü ildən təcrübə; Azərbaycan, Avstriya və Almaniyada ixtisas. Təhsil, karyera və beynəlxalq təlimlər.`,
   alternates: { canonical: "/haqqimda" },
@@ -223,3 +224,5 @@ export default function AboutPage() {
     </article>
   );
 }
+
+export async function generateMetadata(): Promise<Metadata> { return localizedMetadata(metadata, "/haqqimda"); }

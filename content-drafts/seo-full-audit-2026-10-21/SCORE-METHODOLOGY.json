@@ -1,0 +1,27 @@
+{
+  "category_scores": {
+    "technical": 78,
+    "content": 53,
+    "on_page": 98.44,
+    "schema": 75,
+    "performance": null,
+    "geo": 64.3,
+    "images": null
+  },
+  "weights": {
+    "technical": 0.22,
+    "content": 0.23,
+    "on_page": 0.2,
+    "schema": 0.1,
+    "performance": 0.1,
+    "geo": 0.1,
+    "images": 0.05
+  },
+  "evaluated_weight": 0.85,
+  "normalized_provisional_score": 74.08,
+  "full_score_interval": [
+    62.97,
+    77.97
+  ],
+  "score_type": "Expert/observed rubric with explicit unknown categories; not Google score"
+}

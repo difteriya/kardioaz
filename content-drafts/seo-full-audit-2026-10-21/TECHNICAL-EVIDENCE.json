@@ -1,0 +1,413 @@
+{
+  "cache_type": "technical",
+  "analyzed_at": "2026-10-21",
+  "url": "https://kardio.az/",
+  "scope": "Live read-only all64current sitemapURLs+37probes+2slugdiagnostics;65crawlrows includesroot slashduplicate.",
+  "score": 78,
+  "score_label": "Expert audit rubric for observedtechnical categories, not Google ranking score; CWVunmeasured excluded.",
+  "categories": [
+    {
+      "name": "Crawlability",
+      "status": "pass",
+      "score": 95
+    },
+    {
+      "name": "Indexability",
+      "status": "warn",
+      "score": 80
+    },
+    {
+      "name": "Security",
+      "status": "warn",
+      "score": 55
+    },
+    {
+      "name": "URLStructure",
+      "status": "warn",
+      "score": 65
+    },
+    {
+      "name": "Mobile",
+      "status": "partial",
+      "score": null,
+      "notes": "Viewportpresent64/64; visual specialist handles realrendering."
+    },
+    {
+      "name": "CoreWebVitals",
+      "status": "unmeasured",
+      "score": null
+    },
+    {
+      "name": "StructuredData",
+      "status": "partial",
+      "score": null,
+      "notes": "Detected64/64; schema specialist validates."
+    },
+    {
+      "name": "JavaScriptRendering",
+      "status": "pass",
+      "score": 95
+    },
+    {
+      "name": "IndexNow",
+      "status": "unverified_optional",
+      "score": null
+    }
+  ],
+  "summary": {
+    "sitemap_urls": 64,
+    "cms_posts": 49,
+    "cms_posts_missing_from_sitemap": [],
+    "http200": 64,
+    "selfcanonicals": 64,
+    "noindex_count": 0,
+    "viewport_present": 64,
+    "missing_title": 0,
+    "missing_description": 0,
+    "duplicate_h1_pages": [
+      {
+        "url": "https://kardio.az/blog/seliak-xesteliyiqluten-hessasligi-xesteliyi-ile-urek-xestelikleri-arasinda-ne-elaqe",
+        "h1": [
+          "Seliak Xəstəliyi(Qlüten həssaslığı xəstəliyi) ilə Ürək xəstəlikləri arasında nə əlaqə?",
+          "Association between coeliac disease and cardiovascular disease: prospective analysis of UK Biobank data"
+        ]
+      },
+      {
+        "url": "https://kardio.az/blog/soyuq-icki-seyici-aritmiyaya-sebeb-ola-biler",
+        "h1": [
+          "Soyuq içki Səyici aritmiyaya səbəb ola bilər!?",
+          "People Are Swearing Off Cold Drinks to Prevent Afib"
+        ]
+      },
+      {
+        "url": "https://kardio.az/blog/paroxysmale-supraventrikulare-tachykardien",
+        "h1": [
+          "Paroxysmale supraventrikuläre Tachykardien",
+          "Herzrhythmusstörung: Dank Nasenspray seltener in die Notaufnahme"
+        ]
+      },
+      {
+        "url": "https://kardio.az/hekimler-ucun/belastungs-ekg-hilft",
+        "h1": [
+          "Belastungs-EKG hilft",
+          "Steckt hinter der „Angina pectoris“ eine mikrovaskuläre Dysfunktion?"
+        ]
+      },
+      {
+        "url": "https://kardio.az/hekimler-ucun/guidelines-for-preventing-and-treating-vitamin-d-deficiency-vitamin-d-catismazligi-mualicesi",
+        "h1": [
+          "Guidelines for Preventing and Treating Vitamin D Deficiency ( Vitamin D çatışmazlığı müalicəsi)",
+          "Vitamin D for the Prevention of Disease Guideline Resources"
+        ]
+      }
+    ],
+    "redirectmap_success": 28,
+    "redirectmap_total": 29,
+    "redirectmap_failures": [
+      {
+        "url": "https://kardio.az/blog/urayim-bəzən-vurur-bəzən-yox",
+        "expected": "https://kardio.az/blog/urayim-bezen-vurur-bezen-yox",
+        "kind": "mapped_redirect",
+        "chain": [
+          {
+            "url": "https://kardio.az/blog/urayim-bəzən-vurur-bəzən-yox",
+            "status": 308,
+            "location": "/blog/urayim-bezen-vurur-bezen-yox",
+            "error": null,
+            "headers": {
+              "Server": "nginx",
+              "Date": "Tue, 20 Oct 2026 20:17:41 GMT",
+              "Transfer-Encoding": "chunked",
+              "Connection": "keep-alive",
+              "Refresh": "0;url=/blog/urayim-bezen-vurur-bezen-yox",
+              "X-Powered-By": "Phusion Passenger(R) 6.0.23, PleskLin",
+              "location": "/blog/urayim-bezen-vurur-bezen-yox",
+              "Status": "308 Resume Incomplete"
+            }
+          },
+          {
+            "url": "https://kardio.az/blog/urayim-bezen-vurur-bezen-yox",
+            "status": 404,
+            "location": null,
+            "error": null,
+            "headers": {
+              "Server": "nginx",
+              "Date": "Tue, 20 Oct 2026 20:17:41 GMT",
+              "Content-Type": "text/html; charset=utf-8",
+              "Transfer-Encoding": "chunked",
+              "Connection": "keep-alive",
+              "Cache-Control": "s-maxage=3600, stale-while-revalidate=31532400",
+              "Vary": "rsc,next-router-state-tree,next-router-prefetch,next-router-segment-prefetch,Accept-Encoding",
+              "x-nextjs-stale-time": "300",
+              "Content-Encoding": "gzip",
+              "x-nextjs-prerender": "1",
+              "X-Powered-By": "Next.js, Phusion Passenger(R) 6.0.23",
+              "x-nextjs-cache": "HIT",
+              "ETag": "\"emlqcycqrbc2o\"",
+              "Status": "404 Not Found"
+            }
+          }
+        ],
+        "final_url": "https://kardio.az/blog/urayim-bezen-vurur-bezen-yox",
+        "final_status": 404
+      }
+    ],
+    "proper_missing_page404": true,
+    "live_homepage_still_old_h1": true
+  },
+  "findings": [
+    {
+      "priority": "High",
+      "id": "old-slug-6625-404",
+      "urls": [
+        "https://kardio.az/blog/urayim-bezen-vurur-bezen-yox",
+        "https://kardio.az/blog/ureyim-bezen-vurur-bezen-yox"
+      ],
+      "evidence": "Former ASCII URL returns404 without redirect; current corrected slug200. Historical Unicode mapped source308 points to the now404 former ASCII URL. Current sitemap already contains corrected slug.",
+      "recommendation": "Add direct permanent redirects from both oldASCII and oldUnicode URL to /blog/ureyim-bezen-vurur-bezen-yox; keep newselfcanonical and current sitemap. Do not revert title/body.",
+      "gsc_context": "Parent audit baseline notes6clicks/1126impressions on oldASCII URL; not measured by this agent."
+    },
+    {
+      "priority": "Medium",
+      "id": "duplicate-h1",
+      "count": 5,
+      "examples": [
+        {
+          "url": "https://kardio.az/blog/seliak-xesteliyiqluten-hessasligi-xesteliyi-ile-urek-xestelikleri-arasinda-ne-elaqe",
+          "h1": [
+            "Seliak Xəstəliyi(Qlüten həssaslığı xəstəliyi) ilə Ürək xəstəlikləri arasında nə əlaqə?",
+            "Association between coeliac disease and cardiovascular disease: prospective analysis of UK Biobank data"
+          ]
+        },
+        {
+          "url": "https://kardio.az/blog/soyuq-icki-seyici-aritmiyaya-sebeb-ola-biler",
+          "h1": [
+            "Soyuq içki Səyici aritmiyaya səbəb ola bilər!?",
+            "People Are Swearing Off Cold Drinks to Prevent Afib"
+          ]
+        },
+        {
+          "url": "https://kardio.az/blog/paroxysmale-supraventrikulare-tachykardien",
+          "h1": [
+            "Paroxysmale supraventrikuläre Tachykardien",
+            "Herzrhythmusstörung: Dank Nasenspray seltener in die Notaufnahme"
+          ]
+        },
+        {
+          "url": "https://kardio.az/hekimler-ucun/belastungs-ekg-hilft",
+          "h1": [
+            "Belastungs-EKG hilft",
+            "Steckt hinter der „Angina pectoris“ eine mikrovaskuläre Dysfunktion?"
+          ]
+        },
+        {
+          "url": "https://kardio.az/hekimler-ucun/guidelines-for-preventing-and-treating-vitamin-d-deficiency-vitamin-d-catismazligi-mualicesi",
+          "h1": [
+            "Guidelines for Preventing and Treating Vitamin D Deficiency ( Vitamin D çatışmazlığı müalicəsi)",
+            "Vitamin D for the Prevention of Disease Guideline Resources"
+          ]
+        }
+      ],
+      "evidence": "Five pages contain page H1 plus pasted source H1 inside article body.",
+      "recommendation": "Convert pasted/source article headings to appropriate H2/H3 while preserving source attribution. This is hierarchy/clarity issue, not proof of exclusion."
+    },
+    {
+      "priority": "Medium",
+      "id": "mixed-language-markup",
+      "count": 64,
+      "evidence": "All64canonical pages declare html lang=az, including intentional English/German clinician posts.",
+      "recommendation": "Set article language correctly without fabricating hreflang alternates; later multilingual implementation must preserve current URLs/redirects."
+    },
+    {
+      "priority": "Medium",
+      "id": "unreliable-static-lastmod",
+      "evidence": "Current sitemap static pages share generated timestamp2026-10-20T20:15:21.569Z rather than editorial change date; live sitemap route source uses dynamic newDate for staticroutes.",
+      "recommendation": "Emit actual meaningful modification dates or omit unverifiable lastmod for static pages. Do not change dates solely to imply freshness."
+    },
+    {
+      "priority": "Medium",
+      "id": "security-headers",
+      "missing_counts": {
+        "Strict-Transport-Security": 64,
+        "Content-Security-Policy": 64,
+        "X-Content-Type-Options": 64,
+        "X-Frame-Options": 64,
+        "Referrer-Policy": 64
+      },
+      "evidence": "These64canonical live responses expose no listed hardening headers.",
+      "recommendation": "Configure tested headers at server/proxy level, check third-party video/assets CSP compatibility. Treat as hardening, not proven indexing failure."
+    },
+    {
+      "priority": "Low",
+      "id": "two-hop-language-prefix",
+      "examples": [
+        {
+          "url": "https://kardio.az/de/",
+          "kind": "other",
+          "chain": [
+            {
+              "url": "https://kardio.az/de/",
+              "status": 308,
+              "location": "/de",
+              "error": null,
+              "headers": {
+                "Server": "nginx",
+                "Date": "Tue, 20 Oct 2026 20:17:46 GMT",
+                "Transfer-Encoding": "chunked",
+                "Connection": "keep-alive",
+                "Refresh": "0;url=/de",
+                "X-Powered-By": "Phusion Passenger(R) 6.0.23, PleskLin",
+                "location": "/de",
+                "Status": "308 Resume Incomplete"
+              }
+            },
+            {
+              "url": "https://kardio.az/de",
+              "status": 308,
+              "location": "/",
+              "error": null,
+              "headers": {
+                "Server": "nginx",
+                "Date": "Tue, 20 Oct 2026 20:17:46 GMT",
+                "Transfer-Encoding": "chunked",
+                "Connection": "keep-alive",
+                "Refresh": "0;url=/",
+                "X-Powered-By": "Phusion Passenger(R) 6.0.23, PleskLin",
+                "location": "/",
+                "Status": "308 Resume Incomplete"
+              }
+            },
+            {
+              "url": "https://kardio.az/",
+              "status": 200,
+              "location": null,
+              "error": null,
+              "headers": {
+                "Server": "nginx",
+                "Date": "Tue, 20 Oct 2026 20:17:46 GMT",
+                "Content-Type": "text/html; charset=utf-8",
+                "Content-Length": "47356",
+                "Connection": "keep-alive",
+                "Cache-Control": "s-maxage=3600, stale-while-revalidate=31532400",
+                "Vary": "rsc,next-router-state-tree,next-router-prefetch,next-router-segment-prefetch,Accept-Encoding",
+                "x-nextjs-stale-time": "300",
+                "Content-Encoding": "gzip",
+                "x-nextjs-prerender": "1",
+                "X-Powered-By": "Next.js, Phusion Passenger(R) 6.0.23, PleskLin",
+                "x-nextjs-cache": "HIT",
+                "ETag": "\"dy6chkrrgw4mv9\"",
+                "Status": "200 OK"
+              }
+            }
+          ],
+          "final_url": "https://kardio.az/",
+          "final_status": 200
+        },
+        {
+          "url": "https://kardio.az/en/blog/qan-tezyiqi-normasi/",
+          "kind": "other",
+          "chain": [
+            {
+              "url": "https://kardio.az/en/blog/qan-tezyiqi-normasi/",
+              "status": 308,
+              "location": "/en/blog/qan-tezyiqi-normasi",
+              "error": null,
+              "headers": {
+                "Server": "nginx",
+                "Date": "Tue, 20 Oct 2026 20:17:46 GMT",
+                "Transfer-Encoding": "chunked",
+                "Connection": "keep-alive",
+                "Refresh": "0;url=/en/blog/qan-tezyiqi-normasi",
+                "X-Powered-By": "Phusion Passenger(R) 6.0.23, PleskLin",
+                "location": "/en/blog/qan-tezyiqi-normasi",
+                "Status": "308 Resume Incomplete"
+              }
+            },
+            {
+              "url": "https://kardio.az/en/blog/qan-tezyiqi-normasi",
+              "status": 308,
+              "location": "/blog/qan-tezyiqi-normasi",
+              "error": null,
+              "headers": {
+                "Server": "nginx",
+                "Date": "Tue, 20 Oct 2026 20:17:46 GMT",
+                "Transfer-Encoding": "chunked",
+                "Connection": "keep-alive",
+                "Refresh": "0;url=/blog/qan-tezyiqi-normasi",
+                "X-Powered-By": "Phusion Passenger(R) 6.0.23, PleskLin",
+                "location": "/blog/qan-tezyiqi-normasi",
+                "Status": "308 Resume Incomplete"
+              }
+            },
+            {
+              "url": "https://kardio.az/blog/qan-tezyiqi-normasi",
+              "status": 200,
+              "location": null,
+              "error": null,
+              "headers": {
+                "Server": "nginx",
+                "Date": "Tue, 20 Oct 2026 20:17:46 GMT",
+                "Content-Type": "text/html; charset=utf-8",
+                "Transfer-Encoding": "chunked",
+                "Connection": "keep-alive",
+                "Cache-Control": "s-maxage=300, stale-while-revalidate=31535700",
+                "Vary": "rsc,next-router-state-tree,next-router-prefetch,next-router-segment-prefetch,Accept-Encoding",
+                "x-nextjs-stale-time": "300",
+                "Content-Encoding": "gzip",
+                "x-nextjs-prerender": "1",
+                "X-Powered-By": "Next.js, Phusion Passenger(R) 6.0.23, PleskLin",
+                "x-nextjs-cache": "STALE",
+                "ETag": "\"12xfaj1qau11hdk\"",
+                "Status": "200 OK"
+              }
+            }
+          ],
+          "final_url": "https://kardio.az/blog/qan-tezyiqi-normasi",
+          "final_status": 200
+        }
+      ],
+      "evidence": "Trailing slash + language-prefix removal can take2 redirects; HTTP andwww each1hop.",
+      "recommendation": "Resolve old path variants directly to final canonical where feasible. Existing308permanent is valid and should not be relabeled a301error."
+    },
+    {
+      "priority": "Info",
+      "id": "private-paths",
+      "evidence": "robots disallows /admin/ but not bare/admin; fresh unauthenticated GET/admin returned200withmeta noindex,nofollow. Other private/action/API routes not crawled. All64sitemapURLs index,follow.",
+      "recommendation": "Retain admin noindex and authorization. Align robots bare/slash variants if desired, but this is not evidence of an admin indexing leak and is not a sitemap gap."
+    },
+    {
+      "priority": "Info",
+      "id": "cwv-unmeasured",
+      "evidence": "HTML/source crawl is not field LCP/INP/CLS measurement.",
+      "recommendation": "Use separate performance specialist results; no invented timings."
+    },
+    {
+      "priority": "Info",
+      "id": "indexnow-undetected",
+      "evidence": "No IndexNow integration assessed by siteHTML; no denial of server-side implementation.",
+      "recommendation": "Optional later Bing/Yandex enhancement; not a Googleindexing prerequisite."
+    }
+  ],
+  "sources": [
+    "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+    "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+    "https://developers.google.com/search/docs/appearance/title-link"
+  ],
+  "tool_limitations": [
+    "No mutation, deployment, sitemap submission, CMSwrite, patient/APIadmininspection.",
+    "PublicHTML crawl covers sources, not complete JavaScriptruntime behavior or actualGoogleindexation.",
+    "AllsitemapURL200 doesnot mean allindexed; Googleagent handles URLInspection.",
+    "HTMLcontent andCMS can change during audit; oldslug diagnostic HTTP Date2026-10-20T20:16:45GMT equals2026-10-21 00:16:45Baku.",
+    "Root slashduplicate is excluded from scoring/counts."
+  ],
+  "admin_robots_probe": {
+    "url": "https://kardio.az/admin",
+    "status": 200,
+    "robots": [
+      "noindex, nofollow"
+    ],
+    "login_ui": false,
+    "xrobots": null,
+    "cookie_policy": "Fresh unauthenticated GET session; no stored cookies or patient/admin data extracted."
+  }
+}

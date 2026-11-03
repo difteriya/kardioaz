@@ -109,6 +109,13 @@ export const LEGAL_DOCS: LegalDoc[] = [
         ],
       },
       {
+        heading: "Kardioqrammanın ayrıca göndərilməsi",
+        paragraphs: [
+          "Ana səhifədəki kardioqramma forması canlı video sessiyasından ayrıdır. Bu formada ad, email, seçimli telefon və bir tibbi fayl həkimin baxışı üçün ayrıca razılıqla qəbul edilir. Bu göndəriş onlayn konsultasiyanın sessiya ərzində fayl paylaşımını dəyişmir.",
+          "Fayl və müraciətin əlaqə məlumatları şəxsi saxlamada 7 gün saxlanılır; müddət bitəndə giriş bağlanır və planlaşdırılmış təmizləmə onları silir. Səlahiyyətli admin daha tez silə bilər. Emaildə fayl və sağlamlıq məlumatı olmur, yalnız adminə giriş bildirişi olur. Ehtiyat nüsxələrin saxlanma qaydası və məlumat provayderlərinin regionları xidmət aktivləşməzdən əvvəl müəyyənləşdirilməlidir.",
+        ],
+      },
+      {
         heading: "Sizin hüquqlarınız",
         paragraphs: [
           "Məlumatınıza çıxış, düzəliş və ya silinmə tələb edə, razılığı geri götürə bilərsiniz. Müraciətlərə 30 gün ərzində cavab verilir.",

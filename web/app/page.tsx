@@ -1,3 +1,7 @@
+import { localizedMetadata } from "@/lib/localized-metadata";
+import { EcgForm } from "@/components/ecg-form";
+import { ecgEnabled } from "@/lib/ecg";
+import { RiskCalculator } from "@/components/risk-calculator";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,9 +17,9 @@ import { DOCTOR, SITE, CONTACT, PHOTOS } from "@/lib/site";
 
 const HOME_TITLE = "Bakıda kardioloq — Dr. Kənan Əhmədov | ürək həkimi";
 const HOME_DESCRIPTION =
-  "Bakıda invaziv kardioloq Dr. Kənan Əhmədov: təhsil və iş təcrübəsi, ürək müayinələri və müalicə. Kabinet qəbulu: +994 10 382 29 99. Onlayn video konsultasiya.";
+  "Bakıda ürək həkimi, invaziv kardioloq Dr. Kənan Əhmədov. Təhsil və iş təcrübəsi, EKQ, exokardioqrafiya, Holter və qəbul məlumatları. Mərkəzi Klinika.";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
   description: HOME_DESCRIPTION,
   alternates: { canonical: "/" },
@@ -60,19 +64,19 @@ const SERVICES = [
 
 const STATS = [
   { value: "2003", label: "ATU məzunu" },
-  { value: "2004", label: "təcili yardımda işə başlayıb" },
+  { value: "2004", label: "kardiologiya internaturasını bitirib" },
   { value: "Vyana", label: "kardiologiya üzrə təlim" },
 ];
 
 const CREDENTIALS = ["İnvaziv kardioloq", "Mərkəzi Klinika, Bakı", "ATU · 2003", "Vyanada ixtisasartırma"];
 
 const CONDITIONS = [
-  "Arterial hipertoniya",
-  "Aritmiya (ritm pozğunluğu)",
-  "Ürək çatışmazlığı",
-  "Ürək qapaqlarının xəstəlikləri",
-  "Ateroskleroz",
-  "Ürəkdöyünmə və taxikardiya",
+  { title: "Arterial hipertoniya", href: "/xestelikler/hipertoniya-xesteliyi" },
+  { title: "Aritmiya (ritm pozğunluğu)", href: "/xestelikler/aritmiya" },
+  { title: "Ürək çatışmazlığı", href: "/xestelikler/urek-catismazligi" },
+  { title: "Ürək qapaqlarının xəstəlikləri", href: "/xidmetler#mualice" },
+  { title: "Ateroskleroz", href: "/xestelikler/ateroskleroz" },
+  { title: "Yüksək xolesterol", href: "/xestelikler/yuksek-xolesterol" },
 ];
 
 const STEPS = [
@@ -175,7 +179,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={[physicianSchema(), organizationSchema(), websiteSchema(), homepageSchema(), faqSchema(FAQ)]} />
+      <JsonLd data={[physicianSchema(), organizationSchema(), websiteSchema(), homepageSchema({ title: HOME_TITLE, description: HOME_DESCRIPTION }), faqSchema(FAQ)]} />
 
       {/* ---------------- Hero ---------------- */}
       <section className="relative flex min-h-[calc(100svh-73px)] flex-col overflow-hidden">
@@ -185,7 +189,7 @@ export default async function HomePage() {
           <div className="flex flex-col justify-center">
             <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
               <span className="eyebrow eyebrow-tick block font-normal tracking-[0.13em]">
-                Bakıda kardioloq · ürək həkimi
+                Bakıda ürək həkimi · kardioloq
               </span>
               <span className="mt-4 block">
                 Dr. Kənan
@@ -195,10 +199,14 @@ export default async function HomePage() {
             </h1>
             <PulseMark loop className="mt-5 h-6 w-64 text-pulse" strokeWidth={2.5} />
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
-              Mərkəzi Klinikada ürək-damar xəstəliklərinin diaqnostikası və
-              müalicəsi. Kabinet qəbulu Bakıda, video konsultasiya isə
+              İnvaziv kardioloq Dr. Kənan Əhmədov — Mərkəzi Klinikada
+              ürək-damar xəstəliklərinin diaqnostikası və müalicəsi.
+              Kabinet qəbulu Bakıda, video konsultasiya isə
               Azərbaycanın digər şəhər və rayonlarından da mümkündür.
             </p>
+            <a href="#tecrube-ve-qebul" className="mt-4 w-fit text-sm font-medium text-teal underline decoration-teal/30 underline-offset-4 hover:text-teal-deep">
+              Həkimin təcrübəsi və qəbul məlumatları →
+            </a>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a href={CONTACT.phoneHref} className="rounded-xl bg-teal px-6 py-3 font-medium text-porcelain shadow-soft transition-all hover:bg-teal-deep hover:shadow-soft-lg">
                 Kabinet qəbuluna yazıl
@@ -217,26 +225,7 @@ export default async function HomePage() {
             </ul>
           </div>
 
-          <div className="relative flex items-end justify-center">
-            <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl border border-mist bg-gradient-to-b from-porcelain-2 to-mist-soft shadow-soft-lg">
-              {/* object-cover, not contain: these are real photographs with a
-                  background, not the cut-out PNGs the frame was built for.
-                  focus keeps the face in frame — see PHOTOS in lib/site.ts. */}
-              <Image
-                src={PHOTOS.hero.src}
-                alt={`${DOCTOR.name} — ${DOCTOR.title}`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 420px"
-                className="object-cover"
-                style={{ objectPosition: PHOTOS.hero.focus }}
-              />
-              <span className="absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-teal/70" />
-              <span className="absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-teal/70" />
-              <span className="absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-teal/70" />
-              <span className="absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-teal/70" />
-            </div>
-          </div>
+          <EcgForm enabled={ecgEnabled()} />
         </div>
 
         {/* stat cards */}
@@ -252,44 +241,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- Services ---------------- */}
-      <section className="mx-auto max-w-6xl px-5 pt-24">
-        <SectionHead eyebrow="Xidmətlər" title="Ürək sağlamlığınız üçün tam qayğı" cta={{ label: "Hamısına bax", href: "/xidmetler" }} />
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {SERVICES.map((svc) => (
-            <Link
-              key={svc.title}
-              href={svc.href}
-              className="card card-hover group flex flex-col gap-6 p-8 sm:p-10"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <PulseMark className="h-3 w-14 text-pulse/60 transition-colors group-hover:text-pulse" />
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-ink">{svc.title}</h3>
-                  <p className="mt-2 max-w-md leading-relaxed text-ink-soft">{svc.desc}</p>
-                </div>
-                <span className="mt-1 shrink-0 text-teal transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </div>
-              <ul className="grid gap-2.5 border-t border-mist pt-6 sm:grid-cols-2">
-                {svc.items.map((it) => (
-                  <li key={it} className="flex items-center gap-2.5 text-sm text-ink">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal" />
-                    {it}
-                  </li>
-                ))}
-              </ul>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       {/* ---------------- Physician and appointment details ---------------- */}
-      <section className="mx-auto max-w-6xl px-5 pt-24">
+      <section id="tecrube-ve-qebul" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start">
           <div>
             <p className="eyebrow eyebrow-tick">Bakıda kardioloq</p>
             <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              Ürək həkimi axtarırsınız?
+              Həkimin təhsili, iş təcrübəsi və qəbulu
             </h2>
             <div className="mt-6 space-y-4 leading-relaxed text-ink-soft">
               <p>
@@ -298,6 +256,11 @@ export default async function HomePage() {
                 internatura keçib. İntensiv terapiya və kardiologiya üzrə iş
                 təcrübəsinə malikdir, Mərkəzi Klinikada kardioloq kimi çalışır.
                 <Link href="/haqqimda" className="ml-1 text-teal hover:text-teal-deep">Təhsil və iş tarixçəsi ilə tanış olun.</Link>
+              </p>
+              <p>
+                Məzuniyyət, internatura və Vyanada kardiologiya və intensiv terapiya
+                üzrə ixtisaslaşma məlumatları
+                {" "}<a href="https://merkeziklinika.az/doctors/dr-kenan-ehmedov-375" className="text-teal hover:text-teal-deep">Mərkəzi Klinikanın rəsmi həkim profilində</a> də göstərilir.
               </p>
               <p>
                 Qəbulda şikayətləriniz və risk faktorlarınız dəyərləndirilir, zərurət
@@ -367,6 +330,39 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <div className="mx-auto mt-16 max-w-6xl px-5"><RiskCalculator /></div>
+
+      {/* ---------------- Services ---------------- */}
+      <section className="mx-auto max-w-6xl px-5 pt-24">
+        <SectionHead eyebrow="Xidmətlər" title="Ürək sağlamlığınız üçün tam qayğı" cta={{ label: "Hamısına bax", href: "/xidmetler" }} />
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          {SERVICES.map((svc) => (
+            <Link
+              key={svc.title}
+              href={svc.href}
+              className="card card-hover group flex flex-col gap-6 p-8 sm:p-10"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <PulseMark className="h-3 w-14 text-pulse/60 transition-colors group-hover:text-pulse" />
+                  <h3 className="mt-4 font-display text-2xl font-semibold text-ink">{svc.title}</h3>
+                  <p className="mt-2 max-w-md leading-relaxed text-ink-soft">{svc.desc}</p>
+                </div>
+                <span className="mt-1 shrink-0 text-teal transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </div>
+              <ul className="grid gap-2.5 border-t border-mist pt-6 sm:grid-cols-2">
+                {svc.items.map((it) => (
+                  <li key={it} className="flex items-center gap-2.5 text-sm text-ink">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal" />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* ---------------- Video consultation callout ---------------- */}
       <section className="mx-auto max-w-6xl px-5 pt-24">
         <ConsultationCallout />
@@ -374,7 +370,7 @@ export default async function HomePage() {
 
       {/* ---------------- Müayinələr ---------------- */}
       <section className="mx-auto max-w-6xl px-5 pt-24">
-        <SectionHead eyebrow="Müayinələr" title="Diaqnostika və müayinələr" cta={{ label: "Müayinə imkanları", href: "/xidmetler#diaqnostika" }} />
+        <SectionHead eyebrow="Müayinələr" title="Kardioloq qəbulu və ürək müayinələri" cta={{ label: "Müayinə imkanları", href: "/xidmetler#diaqnostika" }} />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXAMINATIONS.map((e) => (
             <div key={e.title} className="card flex flex-col gap-2.5 p-6">
@@ -409,7 +405,7 @@ export default async function HomePage() {
           <div>
             <p className="eyebrow eyebrow-tick">Müalicə sahələri</p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              Hansı halların müalicəsi ilə məşğul oluruq
+              Ürək həkiminin müalicə sahələri
             </h2>
             <p className="mt-4 text-ink-soft">
               Ürək-damar xəstəliklərinin geniş spektri üzrə diaqnostika və fərdi müalicə.
@@ -420,9 +416,12 @@ export default async function HomePage() {
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {CONDITIONS.map((c) => (
-              <li key={c} className="card flex items-center gap-3 px-5 py-4 text-ink">
-                <PulseMark className="h-2 w-7 shrink-0 text-pulse/70" />
-                <span className="text-sm font-medium">{c}</span>
+              <li key={c.title}>
+                <Link href={c.href} className="card card-hover flex h-full items-center gap-3 px-5 py-4 text-ink hover:text-teal">
+                  <PulseMark className="h-2 w-7 shrink-0 text-pulse/70" />
+                  <span className="text-sm font-medium">{c.title}</span>
+                  <span aria-hidden="true" className="ml-auto text-teal">→</span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -527,6 +526,29 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      <section aria-label="Həkimin fotosu" className="mx-auto mt-24 max-w-6xl px-5">
+          <div className="relative flex items-end justify-center">
+            <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl border border-mist bg-gradient-to-b from-porcelain-2 to-mist-soft shadow-soft-lg">
+              {/* object-cover, not contain: these are real photographs with a
+                  background, not the cut-out PNGs the frame was built for.
+                  focus keeps the face in frame — see PHOTOS in lib/site.ts. */}
+              <Image
+                src={PHOTOS.hero.src}
+                alt={`${DOCTOR.name} — ${DOCTOR.title}`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 420px"
+                className="object-cover"
+                style={{ objectPosition: PHOTOS.hero.focus }}
+              />
+              <span className="absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-teal/70" />
+              <span className="absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-teal/70" />
+              <span className="absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-teal/70" />
+              <span className="absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-teal/70" />
+            </div>
+          </div>
+      </section>
     </>
   );
 }
+
+export async function generateMetadata(): Promise<Metadata> { return localizedMetadata(metadata, "/"); }

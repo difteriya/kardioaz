@@ -1,3 +1,6 @@
+"use client";
+import { useLocale } from "./locale-context";
+import { localizeTree } from "@/lib/i18n-tree";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { VideoIcon } from "./video-icon";
@@ -15,7 +18,8 @@ export function BookingButton({
   label?: string;
   iconClassName?: string;
 }) {
-  return (
+  const { locale, messages } = useLocale();
+  return localizeTree(
     <Link
       href={SITE.bookingUrl}
       className={`inline-flex items-center justify-center gap-2 ${className}`}
@@ -23,5 +27,5 @@ export function BookingButton({
       <VideoIcon className={iconClassName} />
       {label}
     </Link>
-  );
+  , messages, locale);
 }

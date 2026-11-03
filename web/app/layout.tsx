@@ -5,6 +5,10 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CookieBanner } from "@/components/cookie-banner";
 import "./globals.css";
+import { headers } from "next/headers";
+import { siteMessages } from "@/lib/translations";
+import { LocaleProvider } from "@/components/locale-context";
+import { localizeTree } from "@/lib/i18n-tree";
 
 const fraunces = Fraunces({
   subsets: ["latin", "latin-ext"],
@@ -62,18 +66,22 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = (await headers()).get("x-kardio-locale") || "az";
+  const messages = await siteMessages(locale);
   return (
-    <html lang="az" className={`${fraunces.variable} ${inter.variable} ${label.variable} h-full antialiased`}>
+    <html lang={locale} className={`${fraunces.variable} ${inter.variable} ${label.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
+        <LocaleProvider value={{ locale, messages }}>
         <SiteHeader />
         <main className="flex-1">{children}</main>
-        <SiteFooter />
+        {localizeTree(SiteFooter(), messages, locale)}
         <CookieBanner />
+        </LocaleProvider>
       </body>
     </html>
   );

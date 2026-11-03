@@ -35,7 +35,9 @@ ağrı, nəfəs darlığı, huşun itməsi və ya digər həyati təhlükəli ə
 
 - Konsultasiyanın məzmunu (video, çat, paylaşılan fayllar) **qeydə alınmır və saxlanmır** —
   sessiya bitdikdən sonra itir.
-- Randevunun təfərrüatları (vaxt, status) konsultasiyadan sonra **avtomatik silinir**.
+- Tamamlanmış randevunun təfərrüatları (vaxt, status) bir saatdan sonra cleanup ilə
+  silinməyə uyğun olur. Digər statusların saxlanma müddəti və scheduler-in istehsal işi
+  hələ təsdiqlənməlidir; bu qaralama bütün qeydlərin dərhal silindiyini vəd etmir.
 - **Əlaqə məlumatlarınız** (ad və soyad, mobil nömrə, e-poçt) pasiyent siyahımızda saxlanılır
   ki, təkrar müraciət etdikdə sizi tanıya və zərurət yaranarsa sizinlə əlaqə saxlaya bilək.
   İstənilən vaxt silinməsini tələb edə bilərsiniz.

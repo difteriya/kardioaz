@@ -4,6 +4,7 @@ import { content } from "@/lib/content";
 import { CategoryView } from "@/components/category-view";
 import { PostView } from "@/components/post-view";
 import redirects from "@/lib/redirects-301.json";
+import { postLanguageAlternates } from "@/lib/translations";
 
 /**
  * Shared builders for the three category URL spaces (/blog, /hekimler-ucun,
@@ -75,7 +76,7 @@ export async function postMetadata(categorySlug: string, slug: string): Promise<
     title: post.seo.title ?? post.title,
     description: post.seo.metaDescription,
     keywords: post.seo.keywords,
-    alternates: { canonical: `/${categorySlug}/${post.slug}` },
+    alternates: { canonical: `/${categorySlug}/${post.slug}`, languages: await postLanguageAlternates(post) },
     openGraph: {
       type: "article",
       title: post.title,

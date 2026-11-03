@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import path from "node:path";
 
 const nextConfig: NextConfig = {
+  // An isolated local verification build must not overwrite another chat's .next.
+  distDir: process.env.KARDIO_BUILD_DIR || ".next",
   // Standalone output bundles a self-contained server at .next/standalone/server.js
   // — the startup file Plesk's Passenger needs. On deploy, copy .next/static and
   // public/ next to it (standalone doesn't include them). See PLESK-DEPLOY.md.

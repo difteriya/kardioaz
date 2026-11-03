@@ -5,12 +5,16 @@ import { useState } from "react";
 import { NAV, SITE } from "@/lib/site";
 import { PulseMark } from "./pulse-mark";
 import { VideoIcon } from "./video-icon";
+import { LanguageSwitch } from "./language-switch";
+import { useLocale } from "./locale-context";
+import { localizeTree } from "@/lib/i18n-tree";
 
 export function SiteHeader() {
+  const { locale, messages } = useLocale();
   const [open, setOpen] = useState(false);
   const [mobileSub, setMobileSub] = useState<string | null>(null);
 
-  return (
+  return localizeTree(
     <header className="sticky top-0 z-40 border-b border-mist/70 bg-porcelain/85 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
         <Link href="/" className="group flex items-center gap-2.5" aria-label={SITE.name}>
@@ -64,6 +68,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <LanguageSwitch />
           <Link
             href={SITE.bookingUrl}
             className="hidden items-center gap-2 rounded-xl bg-teal px-4 py-2 text-sm font-medium text-porcelain transition-colors hover:bg-teal-deep md:inline-flex"
@@ -146,5 +151,5 @@ export function SiteHeader() {
         </nav>
       )}
     </header>
-  );
+  , messages, locale);
 }

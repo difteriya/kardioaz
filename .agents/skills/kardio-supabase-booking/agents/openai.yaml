@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kardio Supabase Booking"
+  short_description: "Maintain booking data, RLS and retention rules"
+  default_prompt: "Use $kardio-supabase-booking for the requested kardio.az task."
