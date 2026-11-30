@@ -7,7 +7,7 @@ function document(text: string): Record<string,string> { try { return JSON.parse
 export function TranslationAdmin() {
   const [sources, setSources] = useState<Source[]>([]), [rows,setRows] = useState<Translation[]>([]);
   const [key,setKey] = useState(""), [locale,setLocale] = useState("en"), [text,setText] = useState("");
-  const [reviewed,setReviewed] = useState(false), [message,setMessage] = useState(""), [busy,setBusy] = useState(false), [provider,setProvider] = useState(false), [hash,setHash] = useState("");
+  const [reviewed,setReviewed] = useState(false), [message,setMessage] = useState(""), [busy,setBusy] = useState(false), [provider,setProvider] = useState(false), [hash,setHash] = useState(""), [siteReviewed,setSiteReviewed] = useState(false);
   const source = sources.find(s => s.key === key), row = rows.find(r => r.source_key === key && r.locale === locale);
   function receive(d: { sources: Source[]; translations: Translation[]; providerConfigured: boolean }) { setSources(d.sources); setRows(d.translations); setProvider(d.providerConfigured); }
   useEffect(() => {
@@ -20,11 +20,43 @@ export function TranslationAdmin() {
     setBusy(true); setMessage("");
     try { const res = await fetch("/api/admin/translations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, locale, text, action, reviewed, sourceHash: hash }) }); const d = await res.json(); if (!res.ok) { setMessage(d.error || "Əməliyyat alınmadı."); return; } setText(d.text); setHash(d.sourceHash); setMessage("Saxlanıldı."); setReviewed(false); const refreshed = await fetch("/api/admin/translations"); if (refreshed.ok) receive(await refreshed.json()); } catch { setMessage("Bağlantı xətası."); } finally { setBusy(false); }
   }
+  async function refresh() { const r = await fetch("/api/admin/translations"); if (r.ok) receive(await r.json()); }
+  // One request per source, so a long run survives proxy timeouts; stops at the first error.
+  async function generateMissing() {
+    const missing = sources.filter(s => !rows.some(r => r.source_key === s.key && r.locale === locale));
+    if (!missing.length) { setMessage("Çatışmayan tərcümə yoxdur."); return; }
+    setBusy(true); let done = 0;
+    for (const s of missing) {
+      setMessage(`Qaralama yaradılır: ${done + 1}/${missing.length} — ${s.title.slice(0, 60)}`);
+      try {
+        const res = await fetch("/api/admin/translations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: s.key, locale, action: "generate" }) });
+        if (!res.ok) { const d = await res.json().catch(() => ({})); setMessage(`Dayandı (${done}/${missing.length}): ${d.error || res.status}`); break; }
+      } catch { setMessage(`Bağlantı xətası (${done}/${missing.length}).`); break; }
+      done++;
+      if (done === missing.length) setMessage(`${done} qaralama yaradıldı. Hər birini yoxlayıb yayımlayın.`);
+    }
+    await refresh(); setBusy(false);
+  }
+  async function publishSite() {
+    setBusy(true); setMessage("");
+    try {
+      const res = await fetch("/api/admin/translations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ locale, action: "publish-site", reviewed: siteReviewed }) });
+      const d = await res.json(); setMessage(res.ok ? `${d.published} sayt mətni yayımlandı${d.missing ? `, ${d.missing} mətnin tərcüməsi yoxdur` : ""}.` : d.error || "Əməliyyat alınmadı.");
+      setSiteReviewed(false); await refresh();
+    } catch { setMessage("Bağlantı xətası."); } finally { setBusy(false); }
+  }
   return <div className="space-y-5">
     <p>Yalnız Azərbaycan dilindəki məqalələr bu siyahıdadır. İngilis və alman orijinalları qorunur. Mənbə dəyişdikdə köhnə tərcümə göstərilmir; yenidən baxış və təsdiq lazımdır.</p>
     <p>Sayt mətnlərinin EN/RU qaralamaları lokal hazırlanıb. Məqalələr üçün də hazır tərcüməni aşağıdakı sahələrə yerləşdirib qaralama saxlaya bilərsiniz. Məqalə təhlükəsiz, sadə mətn kimi göstərilir.</p>
     <label>Mənbə<select className="tool-input" value={key} onChange={e => select(e.target.value,locale)}><option value="">Seçin</option>{sources.map(s => <option value={s.key} key={s.key}>{s.kind === "post" ? "Məqalə" : "Sayt"}: {s.title.slice(0,100)}</option>)}</select></label>
     <label>Dil<select className="tool-input" value={locale} onChange={e => select(key,e.target.value)}><option value="en">English</option><option value="ru">Русский</option></select></label>
+    <div className="card space-y-3 p-5">
+      <h2 className="font-display text-lg font-semibold">Toplu əməliyyatlar ({locale === "en" ? "English" : "Русский"})</h2>
+      {provider && <button className="tool-button" disabled={busy} onClick={generateMissing}>Çatışmayan bütün tərcümələr üçün qaralama yarat</button>}
+      <p className="text-sm">Yalnız hələ tərcüməsi olmayan mənbələr üçün qaralama yaradır, mövcud tərcümələrə toxunmur və heç nəyi yayımlamır.</p>
+      <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={siteReviewed} onChange={e => setSiteReviewed(e.target.checked)} />Bütün sayt mətnlərinin bu dildəki tərcüməsini oxuyub təsdiqləmişəm.</label>
+      <button className="tool-button" disabled={busy || !siteReviewed} onClick={publishSite}>Bütün sayt mətnlərini yayımla</button>
+    </div>
     {source && <>
       <p>Status: {row?.status === "published" ? "Yayımlanıb" : row ? "Qaralama" : "Hazırlanmayıb"}</p>
       <details><summary>Orijinal mətn</summary><div className="max-h-96 overflow-auto whitespace-pre-wrap text-sm">{source.kind === "post" ? Object.entries(fields).map(([field,label]) => <div key={field} className="mt-4"><strong>{label}</strong><p>{document(source.source)[field]}</p></div>) : source.source}</div></details>
