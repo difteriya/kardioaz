@@ -155,7 +155,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
   {
     slug: "kuki-siyaseti",
     title: "Kuki siyasəti",
-    metaDescription: "kardio.az saytında kuki (cookie) istifadəsi barədə məlumat.",
+    metaDescription: "kardio.az saytında kuki (cookie) istifadəsi barədə məlumat: zəruri və analitik kukilərin növləri, saxlanma müddəti və onları necə idarə etmək olar.",
     intro:
       "Kuki (cookie) sayta daxil olduqda cihazınızda saxlanan kiçik mətn faylıdır. Saytın işləməsi və istifadə statistikası üçün istifadə olunur.",
     sections: [

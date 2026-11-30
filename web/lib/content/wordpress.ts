@@ -1,6 +1,7 @@
 import type { Category, Post, ContentSource } from "./types";
 import { DOCTOR } from "@/lib/site";
 import { detectPostLanguage } from "@/lib/lang";
+import { removeMissingImages } from "@/lib/html";
 
 /**
  * WordPress REST provider — reads the real content from the existing kardio.az
@@ -20,9 +21,9 @@ const CATEGORY_BY_ID: Record<number, string> = {
 };
 
 const CATEGORIES: Category[] = [
-  { slug: "blog", name: "Bloq", description: "Ürək sağlamlığı, profilaktika və pasiyentlər üçün faydalı yazılar." },
-  { slug: "hekimler-ucun", name: "Həkimlər üçün", description: "Kardiologiya üzrə klinik materiallar və peşəkar məzmun." },
-  { slug: "xestelikler", name: "Xəstəliklər", description: "Ürək-damar xəstəlikləri: əlamətlər, diaqnostika və müalicə." },
+  { slug: "blog", name: "Bloq", description: "Ürək sağlamlığı, profilaktika, qidalanma və həyat tərzi barədə pasiyentlər üçün faydalı yazılar — kardioloq Dr. Kənan Əhmədovdan." },
+  { slug: "hekimler-ucun", name: "Həkimlər üçün", description: "Kardiologiya üzrə klinik materiallar: təlimatlar, tədqiqat icmalları və həkimlər üçün peşəkar məzmun." },
+  { slug: "xestelikler", name: "Xəstəliklər", description: "Ürək-damar xəstəlikləri: əlamətlər, diaqnostika və müalicə yolları — hipertoniya, aritmiya, ürək çatışmazlığı və digərləri." },
 ];
 
 const CAT_ID_BY_SLUG: Record<string, number> = { blog: 2, "hekimler-ucun": 3, xestelikler: 4 };
@@ -94,13 +95,13 @@ function toPost(wp: WpPost): Post {
   const featuredImage =
     wp.yoast_head_json?.og_image?.[0]?.url ||
     (embeddedFeatured && !embeddedFeatured.code ? embeddedFeatured.source_url : undefined) ||
-    firstImage(wp.content?.rendered ?? "");
+    firstImage(removeMissingImages(wp.content?.rendered ?? ""));
   return {
     wpId: wp.id,
     slug: decodeURIComponent(wp.slug),
     title: decodeEntities(wp.title.rendered),
     excerpt,
-    contentHtml: wp.content?.rendered ?? "",
+    contentHtml: removeMissingImages(wp.content?.rendered ?? ""),
     categorySlug,
     publishedAt: wp.date,
     updatedAt: wp.modified,

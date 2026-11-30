@@ -22,6 +22,23 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "kardio.az" },
     ],
   },
+  // Baseline security headers. No enforcing CSP yet: the site embeds LiveKit and third-party video,
+  // so a CSP needs its own tested rollout. Camera/microphone stay allowed for the video consultation.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(), payment=()" },
+        ],
+      },
+    ];
+  },
   // Old Azerbaijani-letter slugs → new ASCII slugs: see middleware.ts (the
   // framework redirects() config mishandles non-ASCII source paths).
 };

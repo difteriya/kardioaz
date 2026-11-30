@@ -10,7 +10,7 @@ import { PostViews } from "./post-views";
 import { CommentSection } from "./comment-section";
 import { JsonLd } from "./json-ld";
 import { listComments } from "@/lib/comments";
-import { splitHtmlIntoSections } from "@/lib/html";
+import { splitHtmlIntoSections, demoteBodyH1 } from "@/lib/html";
 import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { formatDateAz } from "@/lib/format";
 import { LANG_LABEL } from "@/lib/lang";
@@ -36,7 +36,7 @@ export async function PostView({
   ];
   if (post.faq?.length) schemas.push(faqSchema(post.faq));
 
-  const sections = splitHtmlIntoSections(post.contentHtml);
+  const sections = splitHtmlIntoSections(demoteBodyH1(post.contentHtml));
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-14">

@@ -37,7 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (reviewedLocales.includes(locale)) for (const path of LOCALIZED_PATHS) localizedPages.push({ url: `${base}${localizedPath(path,locale)}`, changeFrequency: "monthly", priority: 0.7, alternates: { languages: staticLanguages(path) } });
     for (const page of postPages) {
       const url = page.alternates.languages[locale];
-      if (url) localizedPages.push({ url, lastModified: page.lastModified, changeFrequency: "monthly", priority: 0.6, alternates: page.alternates });
+      // An original in this language (e.g. an English post) is already listed above; only add real translations.
+      if (url && url !== page.url) localizedPages.push({ url, lastModified: page.lastModified, changeFrequency: "monthly", priority: 0.6, alternates: page.alternates });
     }
   }
 

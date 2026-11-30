@@ -8,8 +8,8 @@ export const PAGE_TITLES: Record<string,string> = { "/": "Bakıda kardioloq — 
 export const PAGE_DESCRIPTIONS: Record<string,string> = {
   "/": "Bakıda ürək həkimi, invaziv kardioloq Dr. Kənan Əhmədov. Təhsil və iş təcrübəsi, EKQ, exokardioqrafiya, Holter və qəbul məlumatları. Mərkəzi Klinika.",
   "/haqqimda": "Azərbaycan Tibb Universitetinin 2003-cü il məzunu. Elmi-Tədqiqat Kardiologiya İnstitutunda internatura, intensiv terapiya və kardiologiya sahəsində iş təcrübəsi, Vyanada ixtisasartırma.",
-  "/xidmetler": "Kardioloji xidmətlər: ürək diaqnostikası (EKQ, exokardioqrafiya, Holter, MRT), xəstəliklərin müalicəsi, invaziv kardiologiya (TAVİ, EVAR), onlayn konsultasiya və müayinələr.",
-  "/kardioloji-check-up": "Kardioloji check-up: ürəyin kompleks müayinəsi (EKQ, exokardioqrafiya, təzyiq, lipid profili) və kardioloq şərhi. Ürək xəstəliklərini erkən aşkarlayın — Dr. Kənan Əhmədov.",
+  "/xidmetler": "Kardioloji xidmətlər: ürək diaqnostikası (EKQ, exokardioqrafiya, Holter, MRT), müalicə, invaziv kardiologiya (TAVİ, EVAR) və onlayn konsultasiya.",
+  "/kardioloji-check-up": "Kardioloji check-up: ürəyin kompleks müayinəsi (EKQ, exokardioqrafiya, təzyiq, lipid profili) və kardioloq şərhi. Ürək xəstəliklərini erkən aşkarlayın.",
   "/elaqe": "Kardioloq Dr. Kənan Əhmədov ilə əlaqə — telefon, e-poçt və ünvan. Onlayn randevu üçün keçid.",
 };
 export async function sitePage(path: string, locale: string, messages: Messages, collect?: Set<string>) {

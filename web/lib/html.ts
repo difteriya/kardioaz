@@ -170,3 +170,14 @@ function visibleTextLength(html: string): number {
 function decodedLength(text: string): number {
   return text.replace(/\s+/g, " ").trim().length;
 }
+
+/** A post body must not add a second <h1> (the page already has one): demote any inside the article to <h2>. */
+export function demoteBodyH1(html: string): string {
+  return html.replace(/<h1(\s|>)/gi, "<h2$1").replace(/<\/h1>/gi, "</h2>");
+}
+
+/** Inline images whose files are missing from the WordPress media library (404); the figure is dropped until the media is restored. */
+const MISSING_UPLOADS = ["popeya-3-1024x575", "Understanding_AFib_isqaha", "Cardiac-Amyloid-ACC-817x1024"];
+export function removeMissingImages(html: string): string {
+  return MISSING_UPLOADS.reduce((out, stem) => out.replace(new RegExp(`<figure[^>]*>\\s*<img[^>]*${stem}[^>]*>\\s*</figure>`, "gi"), ""), html);
+}

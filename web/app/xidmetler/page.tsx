@@ -12,7 +12,7 @@ import { CONTACT, PHOTOS } from "@/lib/site";
 const metadata: Metadata = {
   title: "Kardioloji xidmətlər",
   description:
-    "Kardioloji xidmətlər: ürək diaqnostikası (EKQ, exokardioqrafiya, Holter, MRT), xəstəliklərin müalicəsi, invaziv kardiologiya (TAVİ, EVAR), onlayn konsultasiya və müayinələr.",
+    "Kardioloji xidmətlər: ürək diaqnostikası (EKQ, exokardioqrafiya, Holter, MRT), müalicə, invaziv kardiologiya (TAVİ, EVAR) və onlayn konsultasiya.",
   alternates: { canonical: "/xidmetler" },
 };
 

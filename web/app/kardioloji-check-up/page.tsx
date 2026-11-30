@@ -10,7 +10,7 @@ import { PHOTOS } from "@/lib/site";
 const metadata: Metadata = {
   title: "Kardioloji check-up — ürək müayinəsi",
   description:
-    "Kardioloji check-up: ürəyin kompleks müayinəsi (EKQ, exokardioqrafiya, təzyiq, lipid profili) və kardioloq şərhi. Ürək xəstəliklərini erkən aşkarlayın — Dr. Kənan Əhmədov.",
+    "Kardioloji check-up: ürəyin kompleks müayinəsi (EKQ, exokardioqrafiya, təzyiq, lipid profili) və kardioloq şərhi. Ürək xəstəliklərini erkən aşkarlayın.",
   alternates: { canonical: "/kardioloji-check-up" },
 };
 
