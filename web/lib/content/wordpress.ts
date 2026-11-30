@@ -123,7 +123,8 @@ function toPost(wp: WpPost): Post {
 async function wpFetch(path: string): Promise<WpPost[]> {
   // Embed the featured-media object so toPost can read its URL (see POST_FIELDS).
   const sep = path.includes("?") ? "&" : "?";
-  const res = await fetch(`${API}${path}${sep}_embed=wp:featuredmedia`, {
+  // lang=az keeps Polylang translations (EN/RU posts) out of the Azerbaijani lists; WordPress ignores it without Polylang.
+  const res = await fetch(`${API}${path}${sep}_embed=wp:featuredmedia&lang=az`, {
     // Time-based ISR is the floor: the site self-heals hourly even with no
     // webhook. The /api/revalidate route makes a WordPress publish instant by
     // purging the whole layout on demand.
