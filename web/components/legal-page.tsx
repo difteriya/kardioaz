@@ -19,11 +19,6 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
       </h1>
       <PulseMark className="mt-5 h-4 w-40 text-pulse" />
 
-      {/* Draft notice — these documents await legal review (PROJECT-PLAN §14.9) */}
-      <p className="mt-6 rounded-xl border border-mist bg-porcelain-2 px-4 py-3 text-sm text-ink-soft">
-        Bu sənəd hazırlıq mərhələsindədir və hüquqi baxışdan sonra yekunlaşacaq.
-      </p>
-
       <p className="mt-8 text-lg leading-relaxed text-ink-soft">{doc.intro}</p>
 
       <div className="mt-10 space-y-10">

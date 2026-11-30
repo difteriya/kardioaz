@@ -27,6 +27,6 @@ export function RiskCalculator() {
     </form>
     {error && <p role="alert" className="mt-4 text-sm text-pulse">{error}</p>}
     {result !== null && <div aria-live="polite" className="mt-5 rounded-xl bg-teal/10 p-5"><p className="text-4xl font-semibold text-teal">{result < 0.1 ? "<0,1" : result.toLocaleString("az-AZ", { maximumFractionDigits: 1 })}%</p><p className="mt-2 text-sm">10 illik ümumi ürək-damar hadisəsi ehtimalı. Bu rəqəm diaqnoz və ya müalicəyə başlama həddi deyil. Nəticəni həkimlə müzakirə edin.</p></div>}
-    <p className="mt-5 text-xs leading-relaxed text-ink-soft">Dəyərlər yalnız bu brauzerdə hesablanır, serverə göndərilmir. Giriş aralıqları tətbiqin texniki məhdudiyyətidir. Azərbaycan əhalisi üçün uyğunlaşdırılması təsdiqlənməyib; fərdi qərar üçün istifadə edilməməlidir. Klinik mətn həkim baxışını gözləyir. <a className="underline" href="https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/cardiovascular-disease-10-year-risk/">Model və əmsallar: Framingham Heart Study</a>.</p>
+    <p className="mt-5 text-xs leading-relaxed text-ink-soft">Dəyərlər yalnız bu brauzerdə hesablanır, serverə göndərilmir. Giriş aralıqları tətbiqin texniki məhdudiyyətidir. Azərbaycan əhalisi üçün uyğunlaşdırılması təsdiqlənməyib; fərdi qərar üçün istifadə edilməməlidir. <a className="underline" href="https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/cardiovascular-disease-10-year-risk/">Model və əmsallar: Framingham Heart Study</a>.</p>
   </section>, messages, locale);
 }

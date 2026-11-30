@@ -40,7 +40,7 @@ export default async function LocalizedPage({ params }: { params: Promise<Params
   const { locale, path: parts = [] } = await params;
   if (!["en", "ru"].includes(locale)) notFound();
   const path = `/${parts.join("/")}`, messages = await siteMessages(locale);
-  if (LOCALIZED_PATHS.includes(path)) return <LocaleProvider value={{ locale, messages }}><div lang={locale}><p className="mx-auto max-w-6xl px-5 py-3 text-xs text-ink-soft">{locale === "en" ? "Translation draft — medical wording awaits doctor review." : "Черновик перевода — медицинский текст ожидает проверки врача."}</p><JsonLd data={{ "@context": "https://schema.org", "@type": "MedicalWebPage", url: `${SITE.url}${localizedPath(path,locale)}`, inLanguage: locale, name: messages[PAGE_TITLES[path]] || PAGE_TITLES[path] }} />{await sitePage(path, locale, messages)}</div></LocaleProvider>;
+  if (LOCALIZED_PATHS.includes(path)) return <LocaleProvider value={{ locale, messages }}><div lang={locale}><JsonLd data={{ "@context": "https://schema.org", "@type": "MedicalWebPage", url: `${SITE.url}${localizedPath(path,locale)}`, inLanguage: locale, name: messages[PAGE_TITLES[path]] || PAGE_TITLES[path] }} />{await sitePage(path, locale, messages)}</div></LocaleProvider>;
   const legacy = (redirectMap as Record<string,string>)[path];
   if (legacy) permanentRedirect(localizedPath(legacy,locale));
   const post = await postTranslation(path, locale);

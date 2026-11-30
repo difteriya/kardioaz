@@ -11,6 +11,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 const COOKIE = "kardio_admin";
 
 export async function isAdmin(): Promise<boolean> {
+  // Local-only escape hatch for working without Supabase; never active in production builds.
+  if (process.env.NODE_ENV === "development" && process.env.DEV_ADMIN_BYPASS === "1") return true;
   const store = await cookies();
   const val = store.get(COOKIE)?.value;
   if (!val || !/^[a-f0-9]{64}$/.test(val) || !process.env.ADMIN_PASSWORD) return false;

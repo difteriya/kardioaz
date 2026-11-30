@@ -10,7 +10,6 @@ export function EcgForm({ enabled = false }: { enabled?: boolean }) {
   return localizeTree(<section id="kardioqramma" className="card p-6 sm:p-8">
     <p className="eyebrow">Həkimə müraciət</p><h2 className="mt-3 font-display text-2xl font-semibold">Kardioqrammanı göndər və konsultasiya al</h2>
     <p className="mt-3 text-sm text-ink-soft">EKQ sənədinizi həkimin baxışı üçün göndərin. Göndəriş diaqnoz, dərhal cavab və ya təsdiqlənmiş randevu demək deyil. Kəskin şikayətlər zamanı cavab gözləməyin.</p>
-    {!enabled && <p role="status" className="mt-4 rounded-lg bg-porcelain-2 p-3 text-sm">Göndəriş hazırlıq mərhələsindədir. Hazırda əlaqə nömrəsi ilə müraciət edin.</p>}
     <form className="mt-5 grid gap-4" onSubmit={async e => {
       e.preventDefault(); const form = e.currentTarget, data = new FormData(form), file = data.get("file");
       if (!(file instanceof File) || !file.size || file.size > 5 * 1024 * 1024) { setFailed(true); setMessage("Bir ədəd, ən çox 5 MB PDF, JPG və ya PNG seçin."); return; }

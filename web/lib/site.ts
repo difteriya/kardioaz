@@ -102,6 +102,7 @@ export const NAV: readonly NavItem[] = [
   { label: "Haqqımda", href: "/haqqimda" },
   { label: "Xidmətlər", href: "/xidmetler", children: SERVICE_LINKS },
   { label: "Bloq", href: "/blog", children: BLOG_CATEGORIES },
+  { label: "Kalkulyatorlar", href: "/kalkulyatorlar" },
   { label: "Əlaqə", href: "/elaqe" },
 ];
 

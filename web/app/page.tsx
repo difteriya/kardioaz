@@ -225,7 +225,7 @@ export default async function HomePage() {
             </ul>
           </div>
 
-          <EcgForm enabled={ecgEnabled()} />
+          <div className="self-center"><EcgForm enabled={ecgEnabled()} /></div>
         </div>
 
         {/* stat cards */}
@@ -330,7 +330,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div className="mx-auto mt-16 max-w-6xl px-5"><RiskCalculator /></div>
+      <div className="mx-auto mt-16 max-w-6xl px-5">
+        <RiskCalculator />
+        <div className="mt-5 text-center">
+          <Link href="/kalkulyatorlar" className="inline-block rounded-xl border border-mist bg-porcelain/70 px-6 py-3 font-medium text-ink transition-colors hover:border-teal hover:text-teal">
+            Bütün kalkulyatorlara bax →
+          </Link>
+        </div>
+      </div>
 
       {/* ---------------- Services ---------------- */}
       <section className="mx-auto max-w-6xl px-5 pt-24">
@@ -509,7 +516,8 @@ export default async function HomePage() {
       <section className="mx-auto mt-24 max-w-6xl px-5">
         <div className="relative overflow-hidden rounded-3xl bg-ink px-8 py-14 text-center shadow-soft-lg sm:px-12 sm:py-20">
           <div className="hero-glow pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-          <div className="relative">
+          <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+            <div>
             <PulseMark className="mx-auto h-6 w-72 text-pulse/60" />
             <h2 className="mx-auto mt-6 max-w-xl font-display text-3xl font-semibold tracking-tight text-porcelain sm:text-4xl">
               Ürəyiniz üçün ilk addımı bu gün atın
@@ -523,29 +531,28 @@ export default async function HomePage() {
                 Zəng et
               </a>
             </div>
+            </div>
+              <div className="relative flex items-end justify-center">
+                <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl border border-mist bg-gradient-to-b from-porcelain-2 to-mist-soft shadow-soft-lg">
+                  {/* object-cover, not contain: these are real photographs with a
+                      background, not the cut-out PNGs the frame was built for.
+                      focus keeps the face in frame — see PHOTOS in lib/site.ts. */}
+                  <Image
+                    src={PHOTOS.hero.src}
+                    alt={`${DOCTOR.name} — ${DOCTOR.title}`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className="object-cover"
+                    style={{ objectPosition: PHOTOS.hero.focus }}
+                  />
+                  <span className="absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-teal/70" />
+                  <span className="absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-teal/70" />
+                  <span className="absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-teal/70" />
+                  <span className="absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-teal/70" />
+                </div>
+              </div>
           </div>
         </div>
-      </section>
-      <section aria-label="Həkimin fotosu" className="mx-auto mt-24 max-w-6xl px-5">
-          <div className="relative flex items-end justify-center">
-            <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl border border-mist bg-gradient-to-b from-porcelain-2 to-mist-soft shadow-soft-lg">
-              {/* object-cover, not contain: these are real photographs with a
-                  background, not the cut-out PNGs the frame was built for.
-                  focus keeps the face in frame — see PHOTOS in lib/site.ts. */}
-              <Image
-                src={PHOTOS.hero.src}
-                alt={`${DOCTOR.name} — ${DOCTOR.title}`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 420px"
-                className="object-cover"
-                style={{ objectPosition: PHOTOS.hero.focus }}
-              />
-              <span className="absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-teal/70" />
-              <span className="absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-teal/70" />
-              <span className="absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-teal/70" />
-              <span className="absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-teal/70" />
-            </div>
-          </div>
       </section>
     </>
   );
