@@ -4,6 +4,8 @@ import { execFile } from "node:child_process";
 // Non-zero exit, timeout, scanner errors and pipe failures all fail closed.
 export async function scanEcg(bytes: Buffer) {
   const scanner = process.env.ECG_SCANNER_PATH;
+  // No scanner installed: allowed only when the owner opted in (ECG_ALLOW_UNSCANNED=true); the structural checks still run.
+  if (!scanner && process.env.ECG_ALLOW_UNSCANNED === "true") return;
   if (!scanner) throw new Error("Fayl yoxlama xidməti hazır deyil. Sonra yenidən sınayın.");
   try {
     await new Promise<void>((resolve,reject) => {
