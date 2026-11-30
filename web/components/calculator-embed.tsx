@@ -23,5 +23,5 @@ export function CalculatorEmbed({ html }: { html: string }) {
     });
   }, [html]);
 
-  return <div ref={ref} dangerouslySetInnerHTML={{ __html: html }} suppressHydrationWarning />;
+  return <div ref={ref} className="calc-embed" dangerouslySetInnerHTML={{ __html: html }} suppressHydrationWarning />;
 }

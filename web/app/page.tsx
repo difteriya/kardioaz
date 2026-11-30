@@ -2,6 +2,8 @@ import { localizedMetadata } from "@/lib/localized-metadata";
 import { EcgForm } from "@/components/ecg-form";
 import { ecgEnabled } from "@/lib/ecg";
 import { RiskCalculator } from "@/components/risk-calculator";
+import { CalculatorEmbed } from "@/components/calculator-embed";
+import { embeddableHtml, getPublishedCalculator } from "@/lib/calculators";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -163,6 +165,9 @@ function SectionHead({ eyebrow, title, cta }: { eyebrow: string; title: string; 
 }
 
 export default async function HomePage() {
+  // Same calculator as /kalkulyatorlar so both give the same kind of answer;
+  // the bundled React one is only the fallback if WordPress is unreachable.
+  const homeCalculator = await getPublishedCalculator("urek-damar-riski");
   const postTabDefs = [
     { slug: "blog", name: "Bloq" },
     { slug: "xestelikler", name: "Xəstəliklər" },
@@ -331,7 +336,7 @@ export default async function HomePage() {
       </section>
 
       <div className="mx-auto mt-16 max-w-6xl px-5">
-        <RiskCalculator />
+        {homeCalculator ? <CalculatorEmbed html={embeddableHtml(homeCalculator.html)} /> : <RiskCalculator />}
         <div className="mt-5 text-center">
           <Link href="/kalkulyatorlar" className="inline-block rounded-xl border border-mist bg-porcelain/70 px-6 py-3 font-medium text-ink transition-colors hover:border-teal hover:text-teal">
             Bütün kalkulyatorlara bax →

@@ -298,3 +298,28 @@ body {
   padding: 0.5rem 0.75rem;
   text-align: left;
 }
+
+/* ------------------------------------------------------------------ *
+ * Calculators added from WordPress (components/calculator-embed.tsx).
+ * Plain HTML elements take on the site's look. The element rules use :where()
+ * so they have zero specificity and a calculator's own CSS still wins; the
+ * --kr-* variables (used by the bundled risk calculator) map to the palette.
+ * ------------------------------------------------------------------ */
+.calc-embed { color: var(--ink); font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif; }
+:where(.calc-embed) :is(h1, h2, h3) { font-family: var(--font-display), serif; color: var(--ink); letter-spacing: -0.01em; }
+:where(.calc-embed) a { color: var(--teal); }
+:where(.calc-embed) :is(input:not([type="radio"], [type="checkbox"], [type="range"]), select, textarea) {
+  border: 1px solid var(--mist); border-radius: .65rem; padding: .7rem; background: var(--porcelain); color: var(--ink); font: inherit;
+}
+:where(.calc-embed) :is(input, select, textarea):focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+:where(.calc-embed) :is(button, input[type="submit"]) {
+  border: 0; border-radius: .7rem; background: var(--teal); color: #fff; padding: .85rem 1rem; font: inherit; font-weight: 600; cursor: pointer;
+}
+:where(.calc-embed) :is(button, input[type="submit"]):hover { background: var(--teal-deep); }
+.calc-embed .kr-widget {
+  --kr-accent: var(--teal); --kr-bg: var(--porcelain); --kr-soft: var(--porcelain-2);
+  --kr-text: var(--ink); --kr-muted: var(--ink-soft); --kr-border: var(--mist);
+  max-width: none; border-color: var(--mist-soft); border-radius: 1rem; font-family: inherit;
+  box-shadow: 0 1px 2px rgba(20, 35, 43, 0.04), 0 10px 30px -16px rgba(20, 35, 43, 0.12);
+}
+.calc-embed .kr-widget h2 { font-family: var(--font-display), serif; }
